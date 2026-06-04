@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Skor A Sejarah Tingkatan 4</title>
+<meta name="description" content="Platform pembelajaran interaktif Sejarah Tingkatan 4 KSSM Malaysia — nota, kad imbas, kuiz, tokoh dan gamifikasi.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dk:#0e0520;--dk2:#130828;--dk3:#180b30;--cd:#1e0f38;--cd2:#261545;
+  --n1:#00f5d4;--n2:#f72585;--n3:#7209b7;--n4:#ffd60a;--n5:#4cc9f0;
+  --gold:#d4a843;--gold2:#f0c060;
+  --tx:#ede8ff;--tx2:#9988bb;--bd:rgba(180,100,255,0.18);
+  --ff:'Orbitron',monospace;--fb:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;
+}
+body{font-family:var(--fb);background:var(--dk);color:var(--tx);min-height:100vh;overflow-x:hidden}
+
+/* ── BACKGROUNDS ── */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23d4a843' stroke-width='0.8'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 12 L68 40 L40 68 L12 40 Z'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Cline x1='40' y1='0' x2='40' y2='80'/%3E%3Cline x1='0' y1='40' x2='80' y2='40'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:80px 80px}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 0 h40 M0 10 h40 M0 20 h40 M0 30 h40' stroke='%23d4a843' stroke-width='0.4'/%3E%3Cpath d='M0 0 v40 M10 0 v40 M20 0 v40 M30 0 v40' stroke='%23c77dff' stroke-width='0.4'/%3E%3C/svg%3E");
+  background-size:40px 40px}
+.glow-bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 15% 60%,rgba(114,9,183,0.2) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 15%,rgba(212,168,67,0.07) 0%,transparent 45%),
+    radial-gradient(ellipse at 50% 50%,rgba(76,0,130,0.25) 0%,transparent 65%)}
+.gold-frame{position:fixed;left:0;right:0;height:4px;z-index:100;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--n2),var(--n1),var(--n2),var(--gold),transparent);
+  animation:gf 4s linear infinite;background-size:200% 100%}
+.gold-frame.top{top:0}.gold-frame.bot{bottom:0}
+@keyframes gf{0%{background-position:0% 0}100%{background-position:200% 0}}
+.app{position:relative;z-index:1}
+
+/* ── SWORD GLOW ── */
+@keyframes swordPulse{
+  0%,100%{filter:drop-shadow(0 0 6px rgba(0,245,212,0.8)) drop-shadow(0 0 14px rgba(0,245,212,0.5)) drop-shadow(0 0 28px rgba(0,245,212,0.25))}
+  50%{filter:drop-shadow(0 0 10px rgba(0,245,212,1)) drop-shadow(0 0 22px rgba(0,245,212,0.7)) drop-shadow(0 0 40px rgba(0,245,212,0.35))}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.sword-glow{animation:swordPulse 2.5s ease-in-out infinite,bob 3s ease-in-out infinite}
+
+/* ── NAV ── */
+.nav{position:sticky;top:4px;z-index:99;background:rgba(14,5,32,0.97);backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(180,100,255,0.15);border-top:1px solid rgba(212,168,67,0.1);
+  padding:0 0.875rem;display:flex;align-items:center;gap:0.6rem;min-height:60px}
+.logo-wrap{display:flex;align-items:center;gap:0.55rem;flex-shrink:0}
+.logo-text{font-family:var(--ff);font-size:0.7rem;font-weight:900;line-height:1.2;white-space:nowrap;
+  background:linear-gradient(135deg,var(--gold),var(--gold2),var(--n1));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-family:var(--fm);font-size:0.4rem;color:var(--tx2);letter-spacing:0.1em;display:block;-webkit-text-fill-color:var(--tx2)}
+.nav-div{width:1px;height:28px;background:linear-gradient(to bottom,transparent,rgba(212,168,67,0.3),transparent);flex-shrink:0}
+.ntabs{display:flex;gap:0.25rem;overflow-x:auto;scrollbar-width:none;flex:1;padding:0.4rem 0}
+.ntabs::-webkit-scrollbar{display:none}
+.nt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.2rem;
+  padding:0.38rem 0.55rem;min-width:52px;border-radius:5px;border:1px solid rgba(255,255,255,0.06);
+  cursor:pointer;font-family:var(--ff);font-size:0.43rem;font-weight:700;letter-spacing:0.04em;
+  background:rgba(255,255,255,0.02);color:var(--tx2);white-space:nowrap;transition:all .3s;text-transform:uppercase;
+  clip-path:polygon(0 0,calc(100% - 4px) 0,100% 4px,100% 100%,4px 100%,0 calc(100% - 4px))}
+.nt:hover{border-color:rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:var(--tx);transform:translateY(-1px)}
+.nt-ico{width:22px;height:22px;transition:filter .3s}.nt-ico svg{width:22px;height:22px}
+.nt-lbl{font-size:0.4rem;letter-spacing:0.04em;line-height:1}
+.nt::after{content:'';position:absolute;bottom:-1px;left:20%;right:20%;height:2px;border-radius:2px;background:transparent;transition:all .3s}
+
+/* Neon tab active states */
+.nt.on[data-c="cyan"]{border-color:var(--n1);background:rgba(0,245,212,0.1);box-shadow:0 0 10px rgba(0,245,212,0.4),0 0 22px rgba(0,245,212,0.2),inset 0 0 10px rgba(0,245,212,0.06)}
+.nt.on[data-c="cyan"] .nt-lbl{color:var(--n1);text-shadow:0 0 6px rgba(0,245,212,0.8)}
+.nt.on[data-c="cyan"] .nt-ico{filter:drop-shadow(0 0 4px rgba(0,245,212,0.9))}
+.nt.on[data-c="cyan"]::after{background:var(--n1);box-shadow:0 0 6px var(--n1)}
+.nt.on[data-c="gold"]{border-color:var(--gold);background:rgba(212,168,67,0.1);box-shadow:0 0 10px rgba(212,168,67,0.4),0 0 22px rgba(212,168,67,0.2),inset 0 0 10px rgba(212,168,67,0.06)}
+.nt.on[data-c="gold"] .nt-lbl{color:var(--gold2);text-shadow:0 0 6px rgba(212,168,67,0.8)}
+.nt.on[data-c="gold"] .nt-ico{filter:drop-shadow(0 0 4px rgba(212,168,67,0.9))}
+.nt.on[data-c="gold"]::after{background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.nt.on[data-c="purple"]{border-color:#b96eff;background:rgba(114,9,183,0.15);box-shadow:0 0 10px rgba(114,9,183,0.5),0 0 22px rgba(114,9,183,0.25),inset 0 0 10px rgba(114,9,183,0.08)}
+.nt.on[data-c="purple"] .nt-lbl{color:#c77dff;text-shadow:0 0 6px rgba(185,110,255,0.8)}
+.nt.on[data-c="purple"] .nt-ico{filter:drop-shadow(0 0 4px rgba(185,110,255,0.9))}
+.nt.on[data-c="purple"]::after{background:#c77dff;box-shadow:0 0 6px #c77dff}
+.nt.on[data-c="blue"]{border-color:var(--n5);background:rgba(76,201,240,0.1);box-shadow:0 0 10px rgba(76,201,240,0.4),0 0 22px rgba(76,201,240,0.2),inset 0 0 10px rgba(76,201,240,0.06)}
+.nt.on[data-c="blue"] .nt-lbl{color:var(--n5);text-shadow:0 0 6px rgba(76,201,240,0.8)}
+.nt.on[data-c="blue"] .nt-ico{filter:drop-shadow(0 0 4px rgba(76,201,240,0.9))}
+.nt.on[data-c="blue"]::after{background:var(--n5);box-shadow:0 0 6px var(--n5)}
+.nt.on[data-c="pink"]{border-color:var(--n2);background:rgba(247,37,133,0.1);box-shadow:0 0 10px rgba(247,37,133,0.4),0 0 22px rgba(247,37,133,0.2),inset 0 0 10px rgba(247,37,133,0.06)}
+.nt.on[data-c="pink"] .nt-lbl{color:var(--n2);text-shadow:0 0 6px rgba(247,37,133,0.8)}
+.nt.on[data-c="pink"] .nt-ico{filter:drop-shadow(0 0 4px rgba(247,37,133,0.9))}
+.nt.on[data-c="pink"]::after{background:var(--n2);box-shadow:0 0 6px var(--n2)}
+.nt.on[data-c="green"]{border-color:#00c864;background:rgba(0,200,100,0.1);box-shadow:0 0 10px rgba(0,200,100,0.4),0 0 22px rgba(0,200,100,0.2),inset 0 0 10px rgba(0,200,100,0.06)}
+.nt.on[data-c="green"] .nt-lbl{color:#00e872;text-shadow:0 0 6px rgba(0,200,100,0.8)}
+.nt.on[data-c="green"] .nt-ico{filter:drop-shadow(0 0 4px rgba(0,200,100,0.9))}
+.nt.on[data-c="green"]::after{background:#00c864;box-shadow:0 0 6px #00c864}
+.nt.on[data-c="orange"]{border-color:#ff8c00;background:rgba(255,140,0,0.1);box-shadow:0 0 10px rgba(255,140,0,0.4),0 0 22px rgba(255,140,0,0.2),inset 0 0 10px rgba(255,140,0,0.06)}
+.nt.on[data-c="orange"] .nt-lbl{color:#ffaa33;text-shadow:0 0 6px rgba(255,140,0,0.8)}
+.nt.on[data-c="orange"] .nt-ico{filter:drop-shadow(0 0 4px rgba(255,140,0,0.9))}
+.nt.on[data-c="orange"]::after{background:#ff8c00;box-shadow:0 0 6px #ff8c00}
+
+/* ── PAGES ── */
+.pg{display:none;min-height:calc(100vh - 64px);padding-bottom:80px}
+.pg.on{display:block}
+.wrap{max-width:860px;margin:0 auto;padding:1.25rem 1rem}
+
+/* BACK BAR */
+.back-bar{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 1rem;
+  background:linear-gradient(90deg,rgba(38,21,69,0.88),rgba(30,15,56,0.72));
+  border-bottom:1px solid rgba(212,168,67,0.1);position:sticky;top:64px;z-index:90;backdrop-filter:blur(12px)}
+.back-btn{display:flex;align-items:center;gap:0.38rem;padding:0.28rem 0.75rem;border-radius:4px;
+  border:1px solid rgba(212,168,67,0.28);cursor:pointer;font-family:var(--ff);font-size:0.52rem;
+  font-weight:700;letter-spacing:0.05em;background:rgba(212,168,67,0.07);color:var(--gold);
+  transition:all .22s;text-transform:uppercase}
+.back-btn:hover{background:rgba(212,168,67,0.17);border-color:var(--gold);box-shadow:0 0 10px rgba(212,168,67,0.2)}
+.pg-title{font-family:var(--ff);font-size:0.58rem;font-weight:700;color:var(--tx2);letter-spacing:0.07em;text-transform:uppercase}
+.pg-bc{font-family:var(--fm);font-size:0.5rem;color:rgba(157,136,187,0.55);letter-spacing:0.04em}
+
+/* HERO */
+.hero{padding:2.5rem 1rem 2rem;text-align:center;position:relative;
+  background:radial-gradient(ellipse at 50% 0%,rgba(114,9,183,0.28) 0%,transparent 60%)}
+.hero::before,.hero::after{content:'';position:absolute;width:75px;height:75px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='75' height='75'%3E%3Cg fill='none' stroke='%23d4a843' stroke-width='1.2' opacity='0.32'%3E%3Cpath d='M0 0 L38 38 L0 75'/%3E%3Cpath d='M0 0 L0 20 L20 0 Z' fill='rgba(212,168,67,0.06)'/%3E%3Ccircle cx='0' cy='37' r='11'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;top:0}
+.hero::before{left:0}.hero::after{right:0;transform:scaleX(-1)}
+.hero-sword{display:block;margin:0 auto 0.75rem;animation:swordPulse 2.5s ease-in-out infinite,bob 3s ease-in-out infinite}
+.hero h1{font-family:var(--ff);font-size:clamp(1rem,3.2vw,2rem);font-weight:900;letter-spacing:0.04em;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 35%,var(--n1) 65%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.25rem}
+.hero-sub{font-family:var(--ff);font-size:0.5rem;letter-spacing:0.15em;color:var(--tx2);text-transform:uppercase;margin-bottom:0.75rem}
+.hero p{color:var(--tx2);font-size:0.85rem;margin-bottom:1.25rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6}
+.sstats{display:flex;gap:0.55rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.sc{background:rgba(30,15,56,0.8);border:1px solid rgba(212,168,67,0.18);border-radius:6px;padding:0.55rem 0.8rem;text-align:center;min-width:66px;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sn{font-family:var(--ff);font-size:1rem;font-weight:700;color:var(--gold)}
+.sl{font-family:var(--fb);font-size:0.58rem;color:var(--tx2);text-transform:uppercase;letter-spacing:0.05em;margin-top:2px}
+.btns-row{display:flex;gap:0.55rem;justify-content:center;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn-p{padding:0.55rem 1.4rem;border-radius:4px;border:1px solid var(--gold);cursor:pointer;
+  font-family:var(--ff);font-weight:700;font-size:0.64rem;letter-spacing:0.08em;
+  background:rgba(212,168,67,0.12);color:var(--gold);transition:all .25s;text-transform:uppercase;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.btn-p:hover{background:rgba(212,168,67,0.25);box-shadow:0 0 16px rgba(212,168,67,0.28)}
+.btn-s{padding:0.3rem 0.75rem;border-radius:3px;border:1px solid rgba(212,168,67,0.2);cursor:pointer;
+  font-family:var(--fb);font-weight:600;font-size:0.72rem;letter-spacing:0.03em;
+  background:rgba(30,15,56,0.6);color:var(--tx2);transition:all .2s;text-transform:uppercase}
+.btn-s:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,0.08)}
+.btn-s.on{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,0.1)}
+
+/* LABELS & LAYOUT */
+.stitle{font-family:var(--ff);font-size:0.7rem;font-weight:700;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;border-left:3px solid var(--n2);padding-left:0.6rem;margin-bottom:0.875rem}
+.kdiv{display:flex;align-items:center;gap:0.55rem;margin:0.875rem 0 0.65rem}
+.kl{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,0.28),transparent)}
+.ki{color:var(--gold);font-size:0.85rem}
+.kt{font-family:var(--ff);font-size:0.48rem;letter-spacing:0.1em;color:var(--tx2);text-transform:uppercase;white-space:nowrap}
+.dv{height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,0.2),transparent);margin:1rem 0}
+
+/* PANELS */
+.npanel{background:rgba(26,15,56,0.75);border:1px solid var(--bd);border-radius:8px;padding:1rem;margin-bottom:0.75rem;position:relative;overflow:hidden}
+.npanel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,0.32),transparent)}
+.npanel h3{font-family:var(--ff);font-weight:700;color:var(--gold);margin-bottom:0.7rem;font-size:0.65rem;letter-spacing:0.06em;text-transform:uppercase}
+.ni{display:flex;gap:0.5rem;padding:0.45rem 0;border-bottom:1px solid rgba(255,255,255,0.04);align-items:flex-start}
+.ni:last-child{border-bottom:none}
+.nd{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0}
+.nt2{font-family:var(--fb);font-size:0.83rem;color:var(--tx);line-height:1.5}
+.kw{color:var(--n1);font-weight:700}
+
+/* CHAPTER CARDS */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.7rem}
+.ccard{background:rgba(26,15,56,0.82);border:1px solid var(--bd);border-radius:8px;padding:0.9rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.ccard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--n2),var(--n3))}
+.ccard:hover{transform:translateY(-3px);border-color:rgba(212,168,67,0.42);box-shadow:0 8px 28px rgba(114,9,183,0.3)}
+.cnum{font-family:var(--ff);font-size:0.54rem;font-weight:700;color:var(--gold);letter-spacing:0.1em;margin-bottom:0.28rem}
+.ctitle{font-family:var(--fb);font-weight:700;font-size:0.85rem;margin-bottom:0.48rem;line-height:1.35;color:var(--tx)}
+.tags{display:flex;gap:0.25rem;flex-wrap:wrap}
+.tag{font-family:var(--fb);font-size:0.57rem;padding:0.12rem 0.42rem;border-radius:3px;font-weight:600}
+.t-b{background:rgba(0,180,216,0.12);color:#60efff;border:1px solid rgba(0,180,216,0.18)}
+.t-p{background:rgba(247,37,133,0.1);color:var(--n2);border:1px solid rgba(247,37,133,0.16)}
+.t-g{background:rgba(212,168,67,0.1);color:var(--gold);border:1px solid rgba(212,168,67,0.18)}
+.t-v{background:rgba(180,100,255,0.13);color:#c77dff;border:1px solid rgba(180,100,255,0.2)}
+.tabrow{display:flex;gap:0.25rem;margin-bottom:0.7rem;flex-wrap:wrap}
+.tip{background:rgba(212,168,67,0.04);border:1px solid rgba(212,168,67,0.14);border-left:3px solid var(--gold);border-radius:4px;padding:0.6rem 0.8rem;font-family:var(--fb);font-size:0.82rem;color:var(--tx2);line-height:1.5}
+
+/* XP PANEL */
+.xp-panel{background:linear-gradient(135deg,rgba(38,21,69,0.75),rgba(114,9,183,0.1));border:1px solid rgba(212,168,67,0.2);border-radius:10px;padding:1rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.xp-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.xpbar-bg{background:rgba(0,0,0,0.45);border-radius:4px;height:7px;overflow:hidden;margin:0.28rem 0 0.5rem}
+.xpbar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--n2),var(--n1));border-radius:4px}
+.bdgs{display:flex;gap:0.28rem;flex-wrap:wrap}
+.bdg{padding:0.18rem 0.5rem;border-radius:3px;font-family:var(--ff);font-size:0.53rem;font-weight:700;border:1px solid;letter-spacing:0.04em}
+.bdg-on{background:rgba(212,168,67,0.08);border-color:var(--gold);color:var(--gold)}
+.bdg-off{background:rgba(255,255,255,0.02);border-color:rgba(255,255,255,0.1);color:var(--tx2)}
+
+/* TOKOH */
+.tokoh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:0.875rem}
+.tcard{background:rgba(26,15,56,0.88);border:1px solid rgba(212,168,67,0.18);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .3s;position:relative}
+.tcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--n2),var(--gold));background-size:200%;animation:gf 3s linear infinite;z-index:2}
+.tcard:hover{transform:translateY(-4px);border-color:rgba(212,168,67,0.5);box-shadow:0 12px 30px rgba(114,9,183,0.4)}
+.img-frame{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(38,21,69,0.95),rgba(19,8,40,0.95))}
+.img-frame::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Cg fill='none' stroke='%23d4a843' stroke-width='1.2' opacity='0.5'%3E%3Cpath d='M0 0 L18 18'/%3E%3Cpath d='M0 0 L0 12 L12 0 Z' fill='rgba(212,168,67,0.08)'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Cg fill='none' stroke='%23d4a843' stroke-width='1.2' opacity='0.5'%3E%3Cpath d='M50 0 L32 18'/%3E%3Cpath d='M50 0 L50 12 L38 0 Z' fill='rgba(212,168,67,0.08)'/%3E%3Ccircle cx='50' cy='0' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Cg fill='none' stroke='%23d4a843' stroke-width='1.2' opacity='0.5'%3E%3Cpath d='M0 50 L18 32'/%3E%3Cpath d='M0 50 L0 38 L12 50 Z' fill='rgba(212,168,67,0.08)'/%3E%3Ccircle cx='0' cy='50' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Cg fill='none' stroke='%23d4a843' stroke-width='1.2' opacity='0.5'%3E%3Cpath d='M50 50 L32 32'/%3E%3Cpath d='M50 50 L50 38 L38 50 Z' fill='rgba(212,168,67,0.08)'/%3E%3Ccircle cx='50' cy='50' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:top left,top right,bottom left,bottom right;background-repeat:no-repeat;background-size:50px 50px}
+.img-frame::after{content:'';position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(to top,rgba(14,5,32,0.92),transparent);z-index:3}
+.tokoh-img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s;filter:sepia(10%) saturate(0.9);display:none}
+.tcard:hover .tokoh-img{transform:scale(1.06)}
+.img-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:3.8rem}
+.bab-tag{position:absolute;top:7px;right:7px;z-index:4;font-family:var(--ff);font-size:0.46rem;font-weight:700;background:rgba(14,5,32,0.88);border:1px solid rgba(212,168,67,0.32);border-radius:3px;padding:0.12rem 0.38rem;color:var(--gold)}
+.tinfo{padding:0.7rem 0.75rem 0.8rem}
+.tname{font-family:var(--ff);font-size:0.62rem;font-weight:700;color:var(--gold);margin-bottom:0.1rem;letter-spacing:0.03em;line-height:1.3}
+.tnegara{font-family:var(--fm);font-size:0.52rem;color:var(--n1);margin-bottom:0.38rem}
+.tdesc{font-family:var(--fb);font-size:0.73rem;color:var(--tx2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* FLASHCARD */
+.fc{width:100%;max-width:400px;height:205px;perspective:1000px;cursor:pointer}
+.fci{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.175,.885,.32,1.275)}
+.fci.flipped{transform:rotateY(180deg)}
+.ff2,.fb2{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.ff2{background:linear-gradient(135deg,var(--cd2),var(--cd));border:1px solid rgba(212,168,67,0.18)}
+.fb2{background:linear-gradient(135deg,var(--dk3),var(--cd));border:1px solid rgba(247,37,133,0.25);transform:rotateY(180deg)}
+
+/* QUIZ */
+.qbody{background:rgba(26,15,56,0.75);border:1px solid rgba(212,168,67,0.15);border-radius:8px;padding:1rem;margin-bottom:0.7rem}
+.qo{padding:0.55rem 0.8rem;border-radius:4px;border:1px solid rgba(255,255,255,0.07);cursor:pointer;font-family:var(--fb);font-size:0.83rem;transition:all .18s;background:rgba(14,5,32,0.7);text-align:left;color:var(--tx);font-weight:500;width:100%;margin-bottom:0.4rem;display:block}
+.qo:hover:not(:disabled){background:rgba(212,168,67,0.08);border-color:var(--gold);color:var(--gold)}
+.qo.ok{background:rgba(0,200,100,0.15)!important;border-color:#00c864!important;color:#00c864!important}
+.qo.no{background:rgba(247,37,133,0.1)!important;border-color:var(--n2)!important;color:var(--n2)!important}
+
+/* BADGE */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:0.8rem}
+.bdgcard{background:rgba(26,15,56,0.82);border-radius:10px;padding:0.8rem 0.65rem;text-align:center;position:relative;overflow:hidden;transition:all .3s;border:1px solid}
+.bdgcard.earned{border-color:rgba(212,168,67,0.32);cursor:pointer}
+.bdgcard.earned:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(212,168,67,0.2)}
+.bdgcard.locked{border-color:rgba(255,255,255,0.07);opacity:0.5;cursor:not-allowed}
+.bdgcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.bdgcard.earned::before{background:linear-gradient(90deg,var(--gold),var(--n2),var(--gold))}
+.bdgcard.locked::before{background:rgba(255,255,255,0.07)}
+.bdg-svg{width:52px;height:52px;margin:0 auto 0.5rem;display:block}
+.bdg-name{font-family:var(--ff);font-size:0.5rem;font-weight:700;letter-spacing:0.04em;margin-bottom:0.15rem;line-height:1.35}
+.bdgcard.earned .bdg-name{color:var(--gold)}
+.bdgcard.locked .bdg-name{color:var(--tx2)}
+.bdg-desc{font-family:var(--fb);font-size:0.6rem;color:var(--tx2);line-height:1.4}
+.bdg-status{font-family:var(--ff);font-size:0.46rem;letter-spacing:0.07em;margin-top:0.35rem;padding:0.1rem 0.35rem;border-radius:3px;display:inline-block}
+.bdgcard.earned .bdg-status{background:rgba(0,200,100,0.1);color:#00c864;border:1px solid rgba(0,200,100,0.22)}
+.bdgcard.locked .bdg-status{background:rgba(255,255,255,0.03);color:var(--tx2);border:1px solid rgba(255,255,255,0.1)}
+
+/* LB */
+.lb-item{display:flex;align-items:center;gap:0.75rem;background:rgba(26,15,56,0.75);border:1px solid rgba(212,168,67,0.1);border-radius:8px;padding:0.65rem 0.875rem;margin-bottom:0.5rem;transition:all .2s}
+.lb-item:hover{border-color:rgba(212,168,67,0.3)}
+.lb-item.me{border-color:rgba(212,168,67,0.38);background:rgba(212,168,67,0.06)}
+
+/* AI CHAT */
+.chat-fab{position:fixed;bottom:72px;right:14px;z-index:300;width:48px;height:48px;border-radius:6px;border:1px solid var(--n1);cursor:pointer;background:linear-gradient(135deg,rgba(0,245,212,0.18),rgba(76,201,240,0.12));display:flex;align-items:center;justify-content:center;transition:all .25s;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.chat-fab:hover{box-shadow:0 0 18px rgba(0,245,212,0.4)}
+.chat-fab svg{width:22px;height:22px}
+.chat-panel{position:fixed;bottom:72px;right:14px;z-index:301;width:min(320px,calc(100vw - 28px));background:rgba(12,4,28,0.97);border:1px solid var(--bd);border-radius:8px;display:none;flex-direction:column;backdrop-filter:blur(20px);clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px))}
+.chat-panel.open{display:flex}
+.chat-head{padding:0.55rem 0.8rem;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.chat-htitle{font-family:var(--ff);font-size:0.6rem;font-weight:700;color:var(--n1);letter-spacing:0.05em}
+.chat-status{font-family:var(--fm);font-size:0.52rem;color:#00c864;display:flex;align-items:center;gap:0.25rem}
+.chat-dot{width:5px;height:5px;border-radius:50%;background:#00c864;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.chat-close{background:none;border:none;color:var(--tx2);cursor:pointer;font-size:0.82rem;padding:0.1rem 0.25rem}
+.chat-close:hover{color:var(--n2)}
+.chat-msgs{flex:1;overflow-y:auto;padding:0.6rem;display:flex;flex-direction:column;gap:0.5rem;max-height:240px;min-height:160px}
+.chat-msgs::-webkit-scrollbar{width:3px}.chat-msgs::-webkit-scrollbar-thumb{background:var(--bd)}
+.msg{display:flex;gap:0.4rem;align-items:flex-start}.msg.user{flex-direction:row-reverse}
+.msg-ico{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.msg-ico.ai{background:rgba(0,245,212,0.12);border:1px solid rgba(0,245,212,0.22)}
+.msg-ico.usr{background:rgba(247,37,133,0.12);border:1px solid rgba(247,37,133,0.18)}
+.msg-ico svg{width:13px;height:13px}
+.msg-bbl{padding:0.42rem 0.6rem;border-radius:4px;font-family:var(--fb);font-size:0.77rem;line-height:1.5;max-width:210px}
+.msg-bbl.ai{background:rgba(0,245,212,0.06);border:1px solid rgba(0,245,212,0.1);color:var(--tx)}
+.msg-bbl.usr{background:rgba(247,37,133,0.07);border:1px solid rgba(247,37,133,0.13);color:var(--tx)}
+.chat-typing{display:none;padding:0.32rem 0.6rem;font-family:var(--fm);font-size:0.62rem;color:var(--n1);letter-spacing:0.05em}
+.chat-suggest{display:flex;flex-wrap:wrap;gap:0.28rem;padding:0 0.6rem 0.42rem}
+.chat-sug{padding:0.16rem 0.42rem;background:rgba(0,245,212,0.05);border:1px solid rgba(0,245,212,0.13);border-radius:3px;font-family:var(--fb);font-size:0.63rem;color:var(--n1);cursor:pointer;transition:all .15s}
+.chat-sug:hover{background:rgba(0,245,212,0.14)}
+.chat-inp-row{padding:0.42rem 0.6rem;border-top:1px solid var(--bd);display:flex;gap:0.42rem;flex-shrink:0}
+.chat-inp{flex:1;background:rgba(0,0,0,0.3);border:1px solid rgba(0,245,212,0.1);border-radius:4px;color:var(--tx);font-family:var(--fb);font-size:0.77rem;padding:0.38rem 0.55rem;outline:none;transition:border-color .2s}
+.chat-inp:focus{border-color:var(--n1)}
+.chat-inp::placeholder{color:var(--tx2);font-size:0.7rem}
+.chat-send{padding:0.36rem 0.6rem;background:rgba(0,245,212,0.12);border:1px solid var(--n1);border-radius:4px;color:var(--n1);cursor:pointer;font-family:var(--ff);font-size:0.56rem;font-weight:700;transition:all .2s;letter-spacing:0.04em}
+.chat-send:hover{background:rgba(0,245,212,0.22)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:rgba(8,2,20,0.9);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:all}
+.mbox{background:rgba(22,10,45,0.98);border:1px solid rgba(212,168,67,0.26);border-radius:12px;max-width:520px;width:92%;max-height:86vh;overflow-y:auto;position:relative;transform:scale(0.9);transition:transform .3s}
+.mbox::-webkit-scrollbar{width:3px}.mbox::-webkit-scrollbar-thumb{background:rgba(212,168,67,0.28)}
+.modal.open .mbox{transform:scale(1)}
+.mbox::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--n2),var(--n3),var(--n1),var(--gold));background-size:200%;animation:gf 3s linear infinite;border-radius:12px 12px 0 0}
+.mclose{position:absolute;top:10px;right:10px;background:rgba(247,37,133,0.1);border:1px solid rgba(247,37,133,0.2);border-radius:3px;color:var(--n2);font-size:0.8rem;cursor:pointer;padding:0.15rem 0.4rem;font-family:var(--ff);z-index:10}
+.mimg-wrap{width:100%;height:200px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(38,21,69,0.95),rgba(19,8,40,0.95))}
+.mimg-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(to top,rgba(22,10,45,0.97),transparent);z-index:2}
+.mimg{width:100%;height:100%;object-fit:cover;object-position:top center;display:none}
+.mfallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:5rem}
+.mbody{padding:1rem 1.1rem 1.2rem}
+.mname{font-family:var(--ff);font-size:0.88rem;font-weight:900;color:var(--gold);margin-bottom:0.12rem}
+.mnegara{font-family:var(--fm);font-size:0.56rem;color:var(--n1);margin-bottom:0.62rem}
+.msl{font-family:var(--ff);font-size:0.52rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;margin-bottom:0.3rem}
+.msl.l1{color:var(--n1)}.msl.l2{color:var(--gold)}.msl.l3{color:var(--n2)}
+.msc{font-family:var(--fb);font-size:0.81rem;color:var(--tx);line-height:1.6;padding:0.52rem 0.72rem;border-radius:5px;margin-bottom:0.7rem}
+.msc.c1{background:rgba(0,245,212,0.04);border:1px solid rgba(0,245,212,0.1)}
+.msc.c2{background:rgba(212,168,67,0.04);border:1px solid rgba(212,168,67,0.11)}
+.msc.c3{background:rgba(247,37,133,0.04);border:1px solid rgba(247,37,133,0.1)}
+.si{display:flex;gap:0.35rem;margin-bottom:0.25rem;align-items:flex-start;font-size:0.79rem}
+.si:last-child{margin-bottom:0}.sd{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:7px;flex-shrink:0}
+
+/* BOTTOM NAV */
+.bnav{display:none;position:fixed;bottom:4px;left:0;right:0;background:rgba(14,5,32,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(212,168,67,0.12);padding:0.28rem 0;z-index:200}
+.bni{display:flex;justify-content:space-around;align-items:center}
+.bn{display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:0.18rem 0.38rem;border-radius:4px;font-family:var(--ff);font-size:0.43rem;font-weight:700;color:var(--tx2);transition:color .2s;border:none;background:none;letter-spacing:0.04em;text-transform:uppercase}
+.bn.on{color:var(--gold);text-shadow:0 0 8px rgba(212,168,67,0.6)}
+.bn-ico{width:20px;height:20px}.bn-ico svg{width:20px;height:20px}
+
+/* XP POPUP */
+.xp-popup{position:fixed;top:16px;right:16px;z-index:999;font-family:var(--ff);font-size:0.7rem;font-weight:700;letter-spacing:0.07em;background:rgba(212,168,67,0.13);border:1px solid var(--gold);border-radius:6px;padding:0.42rem 0.85rem;color:var(--gold);animation:popIn .35s ease,fadeOut .4s ease 2.2s forwards;pointer-events:none;box-shadow:0 0 14px rgba(212,168,67,0.28)}
+@keyframes popIn{0%{transform:translateY(-10px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes fadeOut{0%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+
+@media(max-width:640px){
+  .bnav{display:block}
+  body{padding-bottom:62px}
+  .ntabs{display:none}
+  .hero{padding:2rem 0.875rem 1.5rem}
+  .tokoh-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+  .cgrid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="glow-bg"></div>
+<div class="gold-frame top"></div>
+<div class="gold-frame bot"></div>
+<div class="app">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo-wrap">
+    <!-- Energy Blade SVG Logo -->
+    <svg class="sword-glow" width="38" height="38" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="eb" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="20%" stop-color="#00f5d4"/>
+          <stop offset="60%" stop-color="#4cc9f0" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#7209b7" stop-opacity="0.4"/>
+        </linearGradient>
+        <linearGradient id="ehalo" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#00f5d4" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="egd" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7209b7"/>
+          <stop offset="50%" stop-color="#b96eff"/>
+          <stop offset="100%" stop-color="#7209b7"/>
+        </linearGradient>
+        <filter id="eglow">
+          <feGaussianBlur stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="ehex" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(0,245,212,0.15)"/>
+          <stop offset="100%" stop-color="rgba(0,245,212,0)"/>
+        </radialGradient>
+      </defs>
+      <path d="M36 4 L60 18 L60 50 L36 64 L12 50 L12 18 Z" fill="url(#ehex)" stroke="rgba(0,245,212,0.18)" stroke-width="0.8"/>
+      <path d="M36 4 L36 12" stroke="rgba(0,245,212,0.3)" stroke-width="0.6"/>
+      <path d="M60 18 L54 22" stroke="rgba(0,245,212,0.2)" stroke-width="0.6"/>
+      <path d="M12 18 L18 22" stroke="rgba(0,245,212,0.2)" stroke-width="0.6"/>
+      <polygon points="36,6 42,50 36,56 30,50" fill="url(#ehalo)" opacity="0.5"/>
+      <polygon points="36,6 39.5,50 36,55 32.5,50" fill="url(#eb)" filter="url(#eglow)"/>
+      <line x1="36" y1="6" x2="36" y2="52" stroke="rgba(255,255,255,0.7)" stroke-width="0.9"/>
+      <circle cx="36" cy="18" r="1.8" fill="#00f5d4" opacity="0.9">
+        <animate attributeName="opacity" values="0.9;0.4;0.9" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="36" cy="30" r="1.4" fill="#4cc9f0" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="36" cy="42" r="1.1" fill="#b96eff" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;0.2;0.7" dur="2.1s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M20,54 L25,51 L36,53 L47,51 L52,54 L47,57 L36,55 L25,57 Z" fill="url(#egd)"/>
+      <circle cx="20" cy="54" r="2.5" fill="#b96eff" opacity="0.9"/>
+      <circle cx="52" cy="54" r="2.5" fill="#b96eff" opacity="0.9"/>
+      <circle cx="20" cy="54" r="1" fill="white" opacity="0.9"/>
+      <circle cx="52" cy="54" r="1" fill="white" opacity="0.9"/>
+      <polygon points="36,51 39,54 36,57 33,54" fill="rgba(255,255,255,0.9)"/>
+      <rect x="33.5" y="57" width="5" height="10" rx="1" fill="#0e0520" stroke="rgba(114,9,183,0.5)" stroke-width="0.8"/>
+      <rect x="33.5" y="59.5" width="5" height="1.5" rx="0.4" fill="#7209b7" opacity="0.7"/>
+      <rect x="33.5" y="62" width="5" height="1.5" rx="0.4" fill="#b96eff" opacity="0.6"/>
+      <rect x="33.5" y="64.5" width="5" height="1.5" rx="0.4" fill="#7209b7" opacity="0.5"/>
+      <ellipse cx="36" cy="68.5" rx="4.5" ry="3" fill="#1e0f38" stroke="#b96eff" stroke-width="1"/>
+      <circle cx="36" cy="68.5" r="2" fill="#b96eff" opacity="0.8"/>
+      <circle cx="36" cy="68.5" r="1" fill="white" opacity="0.95"/>
+      <circle cx="36" cy="5" r="2" fill="#00f5d4" opacity="0.9">
+        <animateTransform attributeName="transform" type="rotate" from="0 36 36" to="360 36 36" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="36" cy="67" r="1.5" fill="#b96eff" opacity="0.7">
+        <animateTransform attributeName="transform" type="rotate" from="180 36 36" to="540 36 36" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="5" cy="36" r="1.2" fill="#4cc9f0" opacity="0.6">
+        <animateTransform attributeName="transform" type="rotate" from="90 36 36" to="450 36 36" dur="6s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+    <div class="logo-text">SKOR A<span class="logo-sub">SEJARAH TINGKATAN 4</span></div>
+  </div>
+
+  <div class="nav-div"></div>
+
+  <div class="ntabs" id="NT">
+    <!-- TAB: UTAMA -->
+    <button class="nt on" data-c="cyan" onclick="go('home')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#4cc9f0"/></linearGradient></defs>
+          <path d="M11 2 L19 8 L19 18 L14 18 L14 13 L8 13 L8 18 L3 18 L3 8 Z" fill="rgba(0,245,212,0.1)" stroke="url(#ti1)" stroke-width="1.2"/>
+          <circle cx="11" cy="2" r="1.2" fill="#00f5d4"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Utama</span>
+    </button>
+    <!-- TAB: BAB -->
+    <button class="nt" data-c="gold" onclick="go('bab')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4a843"/><stop offset="100%" stop-color="#f0c060"/></linearGradient></defs>
+          <rect x="2" y="2" width="8.5" height="18" rx="1" fill="rgba(212,168,67,0.08)" stroke="url(#ti2)" stroke-width="1.1"/>
+          <rect x="11.5" y="2" width="8.5" height="18" rx="1" fill="rgba(212,168,67,0.05)" stroke="#d4a843" stroke-width="1.1" opacity="0.7"/>
+          <line x1="3.5" y1="6" x2="9.5" y2="6" stroke="#d4a843" stroke-width="0.9"/>
+          <line x1="12.5" y1="6" x2="18.5" y2="6" stroke="#d4a843" stroke-width="0.9" opacity="0.6"/>
+          <line x1="3.5" y1="10" x2="9.5" y2="10" stroke="#d4a843" stroke-width="0.9" opacity="0.6"/>
+          <line x1="12.5" y1="10" x2="18.5" y2="10" stroke="#d4a843" stroke-width="0.9" opacity="0.4"/>
+          <line x1="11" y1="2" x2="11" y2="20" stroke="url(#ti2)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Bab</span>
+    </button>
+    <!-- TAB: NOTA -->
+    <button class="nt" data-c="cyan" onclick="go('nota')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#4cc9f0"/></linearGradient></defs>
+          <path d="M4 3 L15 3 L19 7 L19 19 L4 19 Z" fill="rgba(0,245,212,0.07)" stroke="url(#ti3)" stroke-width="1.1"/>
+          <path d="M15 3 L15 7 L19 7" fill="rgba(0,245,212,0.12)" stroke="#00f5d4" stroke-width="1"/>
+          <line x1="6.5" y1="9" x2="16.5" y2="9" stroke="#00f5d4" stroke-width="0.9"/>
+          <line x1="6.5" y1="12" x2="16.5" y2="12" stroke="#00f5d4" stroke-width="0.9" opacity="0.7"/>
+          <line x1="6.5" y1="15" x2="13" y2="15" stroke="#00f5d4" stroke-width="0.9" opacity="0.5"/>
+          <circle cx="6.5" cy="9" r="1" fill="#00f5d4"/>
+          <circle cx="11" cy="12" r="0.8" fill="#4cc9f0" opacity="0.8"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Nota</span>
+    </button>
+    <!-- TAB: TOKOH -->
+    <button class="nt" data-c="purple" onclick="go('tokoh')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#b96eff"/><stop offset="100%" stop-color="#7209b7"/></linearGradient></defs>
+          <rect x="2" y="2" width="18" height="18" rx="2" fill="rgba(114,9,183,0.1)" stroke="url(#ti4)" stroke-width="1.1"/>
+          <path d="M2 5 L2 2 L5 2" fill="none" stroke="#b96eff" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M17 2 L20 2 L20 5" fill="none" stroke="#b96eff" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M2 17 L2 20 L5 20" fill="none" stroke="#b96eff" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M17 20 L20 20 L20 17" fill="none" stroke="#b96eff" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="11" cy="9" r="3.5" fill="rgba(185,110,255,0.15)" stroke="#b96eff" stroke-width="0.9"/>
+          <path d="M5.5 18 C5.5 14.5 8 12.5 11 12.5 C14 12.5 16.5 14.5 16.5 18" fill="none" stroke="#b96eff" stroke-width="0.9"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Tokoh</span>
+    </button>
+    <!-- TAB: KAD IMBAS -->
+    <button class="nt" data-c="blue" onclick="go('fc')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4cc9f0"/><stop offset="100%" stop-color="#0096c7"/></linearGradient></defs>
+          <rect x="4" y="5" width="14" height="10" rx="2" fill="rgba(76,201,240,0.1)" stroke="url(#ti5)" stroke-width="1.2"/>
+          <text x="9.5" y="12.5" font-family="monospace" font-size="6.5" font-weight="bold" fill="#4cc9f0" opacity="0.9">?</text>
+          <circle cx="4" cy="5" r="1.2" fill="#4cc9f0" opacity="0.7"/>
+          <circle cx="18" cy="5" r="1.2" fill="#4cc9f0" opacity="0.7"/>
+          <path d="M18 3 C20 3 21 4 21 6 C21 8 19 9 17 8" fill="none" stroke="#4cc9f0" stroke-width="1"/>
+          <path d="M17 8 L17 6 L19 8 Z" fill="#4cc9f0" opacity="0.8"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Kad Imbas</span>
+    </button>
+    <!-- TAB: KUIZ -->
+    <button class="nt" data-c="pink" onclick="go('kuiz')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f72585"/><stop offset="100%" stop-color="#b5179e"/></linearGradient></defs>
+          <circle cx="11" cy="11" r="8.5" fill="rgba(247,37,133,0.06)" stroke="url(#ti6)" stroke-width="1.2"/>
+          <circle cx="11" cy="11" r="5.5" fill="none" stroke="#f72585" stroke-width="0.9" opacity="0.6"/>
+          <circle cx="11" cy="11" r="2.5" fill="rgba(247,37,133,0.15)" stroke="#f72585" stroke-width="0.9"/>
+          <circle cx="11" cy="11" r="1.2" fill="#f72585"/>
+          <line x1="11" y1="1.5" x2="11" y2="4.5" stroke="#f72585" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="11" y1="17.5" x2="11" y2="20.5" stroke="#f72585" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="1.5" y1="11" x2="4.5" y2="11" stroke="#f72585" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="17.5" y1="11" x2="20.5" y2="11" stroke="#f72585" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Kuiz</span>
+    </button>
+    <!-- TAB: GAMIFIKASI -->
+    <button class="nt" data-c="gold" onclick="go('gamif')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti7" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#d4a843"/><stop offset="100%" stop-color="#f0c060"/></linearGradient></defs>
+          <path d="M6 3 L16 3 L16 13 C16 16.5 13.5 19 11 19 C8.5 19 6 16.5 6 13 Z" fill="rgba(212,168,67,0.1)" stroke="url(#ti7)" stroke-width="1.2"/>
+          <path d="M6 6 C4 6 3.5 8 5 9.5 L6 9" fill="none" stroke="#d4a843" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M16 6 C18 6 18.5 8 17 9.5 L16 9" fill="none" stroke="#d4a843" stroke-width="1.1" stroke-linecap="round"/>
+          <rect x="9" y="19" width="4" height="2" rx="0.5" fill="#d4a843" opacity="0.8"/>
+          <rect x="7" y="21" width="8" height="1.5" rx="0.7" fill="#d4a843" opacity="0.7"/>
+          <polygon points="11,5.5 12,8.5 15,8.5 12.5,10.5 13.5,13.5 11,11.5 8.5,13.5 9.5,10.5 7,8.5 10,8.5" fill="url(#ti7)" opacity="0.85"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Gamifikasi</span>
+    </button>
+    <!-- TAB: VIDEO -->
+    <button class="nt" data-c="orange" onclick="go('vid')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff8c00"/><stop offset="100%" stop-color="#ff6b00"/></linearGradient></defs>
+          <rect x="2" y="4" width="16" height="12" rx="2" fill="rgba(255,140,0,0.08)" stroke="url(#ti8)" stroke-width="1.2"/>
+          <circle cx="10" cy="10" r="4" fill="rgba(255,140,0,0.12)" stroke="#ff8c00" stroke-width="0.9"/>
+          <polygon points="8.5,8 8.5,12 13,10" fill="#ff8c00" opacity="0.9"/>
+          <rect x="2" y="17" width="18" height="2.5" rx="1" fill="rgba(255,140,0,0.1)" stroke="#ff8c00" stroke-width="0.7"/>
+          <rect x="4" y="17.3" width="2" height="1.8" rx="0.3" fill="#ff8c00" opacity="0.6"/>
+          <rect x="8" y="17.3" width="2" height="1.8" rx="0.3" fill="#ff8c00" opacity="0.6"/>
+          <rect x="12" y="17.3" width="2" height="1.8" rx="0.3" fill="#ff8c00" opacity="0.6"/>
+          <rect x="16" y="17.3" width="2" height="1.8" rx="0.3" fill="#ff8c00" opacity="0.6"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Video</span>
+    </button>
+    <!-- TAB: GURU -->
+    <button class="nt" data-c="green" onclick="go('guru')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti9" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e872"/><stop offset="100%" stop-color="#00c864"/></linearGradient></defs>
+          <rect x="2" y="2" width="18" height="13" rx="2" fill="rgba(0,200,100,0.08)" stroke="url(#ti9)" stroke-width="1.2"/>
+          <path d="M7 15 L5.5 19" stroke="#00c864" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M15 15 L16.5 19" stroke="#00c864" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="5.5" y1="19" x2="16.5" y2="19" stroke="#00c864" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
+          <line x1="4" y1="5.5" x2="11" y2="5.5" stroke="#00e872" stroke-width="0.9"/>
+          <line x1="4" y1="8.5" x2="9" y2="8.5" stroke="#00e872" stroke-width="0.9" opacity="0.7"/>
+          <line x1="4" y1="11.5" x2="12" y2="11.5" stroke="#00e872" stroke-width="0.9" opacity="0.5"/>
+          <circle cx="16" cy="5" r="2.5" fill="rgba(0,200,100,0.15)" stroke="#00c864" stroke-width="0.9"/>
+          <polygon points="16,3.5 16.8,5.5 18.5,5.5 17.2,6.5 17.7,8.5 16,7.2 14.3,8.5 14.8,6.5 13.5,5.5 15.2,5.5" fill="url(#ti9)" opacity="0.8" transform="scale(0.6) translate(10.7,1.7)"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Guru</span>
+    </button>
+    <!-- TAB: CARIAN -->
+    <button class="nt" data-c="blue" onclick="go('cari')">
+      <div class="nt-ico">
+        <svg viewBox="0 0 22 22" fill="none">
+          <defs><linearGradient id="ti10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4cc9f0"/><stop offset="100%" stop-color="#0096c7"/></linearGradient></defs>
+          <circle cx="9.5" cy="9.5" r="6.5" fill="rgba(76,201,240,0.08)" stroke="url(#ti10)" stroke-width="1.3"/>
+          <circle cx="9.5" cy="9.5" r="4" fill="none" stroke="#4cc9f0" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="9.5" cy="9.5" r="1.8" fill="rgba(76,201,240,0.15)" stroke="#4cc9f0" stroke-width="0.8" opacity="0.7"/>
+          <circle cx="9.5" cy="9.5" r="1" fill="#4cc9f0"/>
+          <line x1="14" y1="14" x2="19.5" y2="19.5" stroke="url(#ti10)" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="9.5" y1="9.5" x2="13.5" y2="5.5" stroke="#4cc9f0" stroke-width="0.9" opacity="0.6"/>
+          <circle cx="13" cy="6" r="0.7" fill="#4cc9f0" opacity="0.7"/>
+        </svg>
+      </div>
+      <span class="nt-lbl">Carian</span>
+    </button>
+  </div>
+
+  <!-- AI Button -->
+  <div onclick="toggleChat()" title="AI Chatbox" style="width:30px;height:30px;border-radius:4px;border:1px solid rgba(0,245,212,0.3);background:rgba(0,245,212,0.07);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s" onmouseover="this.style.borderColor='var(--n1)';this.style.boxShadow='0 0 10px rgba(0,245,212,0.2)'" onmouseout="this.style.borderColor='rgba(0,245,212,0.3)';this.style.boxShadow=''">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="5" stroke="#00f5d4" stroke-width="1.6"/><circle cx="15" cy="15" r="5" stroke="#f72585" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="#ffd60a"/></svg>
+  </div>
+</nav>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="pg on" id="pg-home">
+  <div class="hero">
+    <!-- Hero sword (larger) -->
+    <svg class="hero-sword" width="80" height="80" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="heb" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="20%" stop-color="#00f5d4"/><stop offset="60%" stop-color="#4cc9f0" stop-opacity="0.9"/><stop offset="100%" stop-color="#7209b7" stop-opacity="0.4"/></linearGradient>
+        <linearGradient id="hhalo" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00f5d4" stop-opacity="0.35"/><stop offset="100%" stop-color="#00f5d4" stop-opacity="0"/></linearGradient>
+        <linearGradient id="hgd" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7209b7"/><stop offset="50%" stop-color="#b96eff"/><stop offset="100%" stop-color="#7209b7"/></linearGradient>
+        <filter id="hglow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="hhex" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(0,245,212,0.15)"/><stop offset="100%" stop-color="rgba(0,245,212,0)"/></radialGradient>
+      </defs>
+      <path d="M36 4 L60 18 L60 50 L36 64 L12 50 L12 18 Z" fill="url(#hhex)" stroke="rgba(0,245,212,0.2)" stroke-width="0.8"/>
+      <polygon points="36,6 42,50 36,56 30,50" fill="url(#hhalo)" opacity="0.5"/>
+      <polygon points="36,6 39.5,50 36,55 32.5,50" fill="url(#heb)" filter="url(#hglow)"/>
+      <line x1="36" y1="6" x2="36" y2="52" stroke="rgba(255,255,255,0.7)" stroke-width="0.9"/>
+      <circle cx="36" cy="18" r="1.8" fill="#00f5d4" opacity="0.9"><animate attributeName="opacity" values="0.9;0.4;0.9" dur="1.5s" repeatCount="indefinite"/></circle>
+      <circle cx="36" cy="30" r="1.4" fill="#4cc9f0" opacity="0.8"><animate attributeName="opacity" values="0.8;0.3;0.8" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="36" cy="42" r="1.1" fill="#b96eff" opacity="0.7"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="2.1s" repeatCount="indefinite"/></circle>
+      <path d="M20,54 L25,51 L36,53 L47,51 L52,54 L47,57 L36,55 L25,57 Z" fill="url(#hgd)"/>
+      <circle cx="20" cy="54" r="2.5" fill="#b96eff" opacity="0.9"/><circle cx="52" cy="54" r="2.5" fill="#b96eff" opacity="0.9"/>
+      <circle cx="20" cy="54" r="1" fill="white" opacity="0.9"/><circle cx="52" cy="54" r="1" fill="white" opacity="0.9"/>
+      <polygon points="36,51 39,54 36,57 33,54" fill="rgba(255,255,255,0.9)"/>
+      <rect x="33.5" y="57" width="5" height="10" rx="1" fill="#0e0520" stroke="rgba(114,9,183,0.5)" stroke-width="0.8"/>
+      <rect x="33.5" y="59.5" width="5" height="1.5" rx="0.4" fill="#7209b7" opacity="0.7"/>
+      <rect x="33.5" y="62" width="5" height="1.5" rx="0.4" fill="#b96eff" opacity="0.6"/>
+      <rect x="33.5" y="64.5" width="5" height="1.5" rx="0.4" fill="#7209b7" opacity="0.5"/>
+      <ellipse cx="36" cy="68.5" rx="4.5" ry="3" fill="#1e0f38" stroke="#b96eff" stroke-width="1"/>
+      <circle cx="36" cy="68.5" r="2" fill="#b96eff" opacity="0.8"/>
+      <circle cx="36" cy="68.5" r="1" fill="white" opacity="0.95"/>
+      <ellipse cx="36" cy="36" rx="32" ry="6" fill="none" stroke="rgba(0,245,212,0.12)" stroke-width="0.7" transform="rotate(15 36 36)"/>
+      <circle cx="36" cy="5" r="2" fill="#00f5d4" opacity="0.9"><animateTransform attributeName="transform" type="rotate" from="0 36 36" to="360 36 36" dur="4s" repeatCount="indefinite"/></circle>
+      <circle cx="36" cy="67" r="1.5" fill="#b96eff" opacity="0.7"><animateTransform attributeName="transform" type="rotate" from="180 36 36" to="540 36 36" dur="4s" repeatCount="indefinite"/></circle>
+      <circle cx="5" cy="36" r="1.2" fill="#4cc9f0" opacity="0.6"><animateTransform attributeName="transform" type="rotate" from="90 36 36" to="450 36 36" dur="6s" repeatCount="indefinite"/></circle>
+    </svg>
+
+    <h1>SKOR A SEJARAH</h1>
+    <div class="hero-sub">Tingkatan 4 · KSSM · Platform Pembelajaran Interaktif</div>
+    <p>Nota ringkas, kad imbas KBAT, galeri tokoh sejarah dengan gambar, kuiz berperingkat PBD dan AI Chatbox</p>
+    <div class="sstats">
+      <div class="sc"><div class="sn">10</div><div class="sl">Bab</div></div>
+      <div class="sc"><div class="sn">20+</div><div class="sl">Tokoh</div></div>
+      <div class="sc"><div class="sn">120+</div><div class="sl">Kad Imbas</div></div>
+      <div class="sc"><div class="sn">150+</div><div class="sl">Soalan</div></div>
+      <div class="sc"><div class="sn">AI</div><div class="sl">Chatbox</div></div>
+    </div>
+    <div class="btns-row">
+      <button class="btn-p" onclick="go('bab')">▶ MULA BELAJAR</button>
+      <button class="btn-s" onclick="go('tokoh')">👤 TOKOH</button>
+      <button class="btn-s" onclick="go('gamif')">🎮 GAMIFIKASI</button>
+      <button class="btn-s" onclick="toggleChat()">🤖 AI CHAT</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- XP Panel -->
+    <div class="xp-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.55rem;flex-wrap:wrap;gap:0.45rem">
+        <div style="display:flex;align-items:center;gap:0.65rem">
+          <svg width="46" height="46" viewBox="0 0 48 48" style="filter:drop-shadow(0 0 10px rgba(212,168,67,0.4));flex-shrink:0">
+            <circle cx="24" cy="24" r="22" fill="#1e0f38" stroke="#d4a843" stroke-width="1.5"/>
+            <circle cx="24" cy="19" r="8" fill="#f5d0a0"/>
+            <ellipse cx="24" cy="36" rx="10" ry="7" fill="#261545"/>
+            <path d="M16 17 Q16.5 10 24 10 Q31.5 10 32 17 Q30 13 24 13 Q18 13 16 17Z" fill="#2c1a0a"/>
+            <path d="M16 11 L17.5 7.5 L19.5 10 L24 6 L28.5 10 L30.5 7.5 L32 11 Z" fill="#d4a843" stroke="#b8860b" stroke-width="0.5"/>
+          </svg>
+          <div>
+            <div style="font-family:var(--ff);font-size:0.7rem;font-weight:700;color:var(--gold)">MURID SEJARAH</div>
+            <div style="font-family:var(--fm);font-size:0.54rem;color:var(--n1);margin-top:2px">TAHAP 3 · PENJELAJAH SEJARAH</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:var(--ff);font-size:1.3rem;font-weight:700;color:var(--gold)" id="xpVal">850 XP</div>
+          <div style="font-family:var(--fm);font-size:0.52rem;color:var(--tx2)">#4 DALAM KELAS</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--fm);font-size:0.56rem;color:var(--tx2);margin-bottom:0.25rem">
+        <span>KEMAJUAN TAHAP 3</span><span id="xpPct">85%</span>
+      </div>
+      <div class="xpbar-bg"><div class="xpbar-fill" id="xpFill" style="width:85%"></div></div>
+      <div class="bdgs">
+        <span class="bdg bdg-on">⭐ SEJARAWAN MUDA</span>
+        <span class="bdg bdg-on">🔥 7 HARI BERTURUT</span>
+        <span class="bdg bdg-on">🧠 KBAT PERTAMA</span>
+        <span class="bdg bdg-off">🔒 MASTER KBAT — Belum Dicapai</span>
+        <span class="bdg bdg-off">🔒 SARJANA SEJARAH — Belum Dicapai</span>
+      </div>
+    </div>
+
+    <div class="kdiv"><div class="kl"></div><div class="ki">⚜</div><div class="kt">Akses Pantas — 10 Bab</div><div class="ki">⚜</div><div class="kl"></div></div>
+    <div class="cgrid" id="homeGrid"></div>
+    <div class="dv"></div>
+    <div class="stitle">👤 Tokoh Sejarah Pilihan</div>
+    <div class="tokoh-grid" id="homeTokoh" style="grid-template-columns:repeat(auto-fill,minmax(168px,1fr))"></div>
+  </div>
+</div>
+
+<!-- ══ BAB ══ -->
+<div class="pg" id="pg-bab">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">SENARAI BAB</div><div class="pg-bc">Utama → Bab</div></div>
+  </div>
+  <div class="wrap"><div class="stitle">📚 Semua Bab — Tingkatan 4 KSSM</div><div class="cgrid" id="babGrid"></div></div>
+</div>
+
+<!-- ══ NOTA ══ -->
+<div class="pg" id="pg-nota">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">NOTA RINGKAS</div><div class="pg-bc">Utama → Nota</div></div>
+  </div>
+  <div class="wrap"><div class="stitle">📝 Nota Ringkas Interaktif</div><div class="tabrow" id="notaTabs"></div><div id="notaBody"></div></div>
+</div>
+
+<!-- ══ TOKOH ══ -->
+<div class="pg" id="pg-tokoh">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">GALERI TOKOH</div><div class="pg-bc">Utama → Tokoh</div></div>
+  </div>
+  <div class="wrap">
+    <div class="kdiv"><div class="kl"></div><div class="ki">⚜</div><div class="kt">Tokoh Sejarah Tingkatan 4 KSSM</div><div class="ki">⚜</div><div class="kl"></div></div>
+    <div class="tabrow" id="tokohFilter"></div>
+    <div class="tokoh-grid" id="tokohGrid"></div>
+  </div>
+</div>
+
+<!-- ══ KAD IMBAS ══ -->
+<div class="pg" id="pg-fc">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">KAD IMBAS</div><div class="pg-bc">Utama → Kad Imbas</div></div>
+  </div>
+  <div class="wrap">
+    <div class="stitle">🃏 Kad Imbas Interaktif</div>
+    <div class="tabrow" id="fcTabs"></div>
+    <div class="tabrow" id="fcTypes"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0.7rem;padding:0.5rem 0">
+      <div class="fc" onclick="flipCard()">
+        <div class="fci" id="fci">
+          <div class="ff2">
+            <span id="ftype" style="font-family:var(--ff);font-size:0.54rem;font-weight:700;background:rgba(212,168,67,0.1);border:1px solid rgba(212,168,67,0.2);border-radius:3px;padding:0.14rem 0.48rem;color:var(--gold);margin-bottom:0.5rem">📘 FAKTA</span>
+            <div id="fq" style="font-family:var(--fb);font-weight:700;font-size:0.88rem;color:var(--tx);line-height:1.5">Pilih bab dan klik kad untuk mulakan</div>
+          </div>
+          <div class="fb2"><div id="fa" style="font-family:var(--fb);font-size:0.83rem;color:var(--tx2);line-height:1.5">Jawapan di sini</div></div>
+        </div>
+      </div>
+      <div style="font-family:var(--fm);font-size:0.63rem;color:var(--tx2)">▲ KLIK KAD UNTUK BALIK</div>
+      <div style="display:flex;gap:0.5rem;align-items:center">
+        <button class="btn-s" onclick="prevCard()">◀ SEBELUM</button>
+        <span id="fprog" style="font-family:var(--fm);font-size:0.68rem;color:var(--tx2)">0 / 0</span>
+        <button class="btn-s" onclick="nextCard()">SETERUS ▶</button>
+      </div>
+      <button class="btn-s" onclick="shuffleCards()" style="border-color:var(--n2);color:var(--n2)">🔀 KOCOK KAD</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KUIZ ══ -->
+<div class="pg" id="pg-kuiz">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">KUIZ INTERAKTIF</div><div class="pg-bc">Utama → Kuiz</div></div>
+  </div>
+  <div class="wrap">
+    <div class="stitle">🎯 Kuiz Berdiferensiasi (TP1–TP6)</div>
+    <div class="tabrow" id="kuizTabs"></div>
+    <div class="tabrow" id="kuizSets"></div>
+    <div id="kuizBody"></div>
+  </div>
+</div>
+
+<!-- ══ GAMIFIKASI ══ -->
+<div class="pg" id="pg-gamif">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">GAMIFIKASI</div><div class="pg-bc">Utama → Gamifikasi</div></div>
+  </div>
+  <div class="wrap">
+    <div class="stitle">🏅 Lencana Pencapaian</div>
+    <div style="font-family:var(--fb);font-size:0.8rem;color:var(--tx2);margin-bottom:0.8rem">Lencana <strong style="color:var(--gold)">emas</strong> = sudah diperoleh &nbsp;·&nbsp; Lencana <span style="color:var(--tx2)">pudar dengan 🔒</span> = belum dicapai — teruskan belajar!</div>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <div class="dv"></div>
+    <div class="stitle">🏆 Papan Kedudukan Kelas</div>
+    <div id="lbList"></div>
+  </div>
+</div>
+
+<!-- ══ VIDEO ══ -->
+<div class="pg" id="pg-vid">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">VIDEO PENERANGAN</div><div class="pg-bc">Utama → Video</div></div>
+  </div>
+  <div class="wrap"><div class="stitle">📹 Video Penerangan YouTube</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:0.7rem" id="vidGrid"></div></div>
+</div>
+
+<!-- ══ GURU ══ -->
+<div class="pg" id="pg-guru">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">PANEL GURU</div><div class="pg-bc">Utama → Guru</div></div>
+  </div>
+  <div class="wrap"><div class="stitle">👩‍🏫 Panel Guru — Bahan PdP</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:0.7rem" id="guruGrid"></div></div>
+</div>
+
+<!-- ══ CARIAN ══ -->
+<div class="pg" id="pg-cari">
+  <div class="back-bar">
+    <button class="back-btn" onclick="go('home')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6L8 10" stroke="#d4a843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>KEMBALI KE UTAMA</button>
+    <div style="text-align:right"><div class="pg-title">CARIAN PINTAR</div><div class="pg-bc">Utama → Carian</div></div>
+  </div>
+  <div class="wrap">
+    <div class="stitle">🔍 Carian Pintar</div>
+    <input style="width:100%;padding:0.62rem 1rem;border-radius:4px;border:1px solid var(--bd);background:rgba(26,15,56,0.75);color:var(--tx);font-family:var(--fb);font-size:0.88rem;outline:none;transition:all .2s" id="sbox" placeholder="Cari nota, tokoh, bab, istilah sejarah..." oninput="doSearch(this.value)" onfocus="this.style.borderColor='var(--gold)';this.style.boxShadow='0 0 12px rgba(212,168,67,0.15)'" onblur="this.style.borderColor='var(--bd)';this.style.boxShadow=''">
+    <div style="margin-top:0.8rem" id="sres"><div class="tip">Masukkan kata kunci untuk mencari dalam semua kandungan.</div></div>
+  </div>
+</div>
+
+<!-- ══ BOTTOM NAV ══ -->
+<nav class="bnav">
+  <div class="bni">
+    <button class="bn on" onclick="go('home')"><div class="bn-ico"><svg viewBox="0 0 22 22" fill="none"><path d="M11 2 L19 8 L19 18 L14 18 L14 13 L8 13 L8 18 L3 18 L3 8 Z" stroke="#d4a843" stroke-width="1.2" fill="rgba(212,168,67,0.1)"/><circle cx="11" cy="2" r="1.2" fill="#d4a843"/></svg></div>Utama</button>
+    <button class="bn" onclick="go('bab')"><div class="bn-ico"><svg viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="8.5" height="18" rx="1" stroke="#d4a843" stroke-width="1.1" fill="rgba(212,168,67,0.08)"/><rect x="11.5" y="2" width="8.5" height="18" rx="1" stroke="#d4a843" stroke-width="1.1" fill="rgba(212,168,67,0.05)" opacity="0.7"/></svg></div>Bab</button>
+    <button class="bn" onclick="go('tokoh')"><div class="bn-ico"><svg viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="2" stroke="#b96eff" stroke-width="1.1" fill="rgba(114,9,183,0.08)"/><circle cx="11" cy="9" r="3.5" stroke="#b96eff" stroke-width="1" fill="rgba(185,110,255,0.1)"/><path d="M5.5 18 C5.5 14.5 8 12.5 11 12.5 C14 12.5 16.5 14.5 16.5 18" stroke="#b96eff" stroke-width="1" fill="none"/></svg></div>Tokoh</button>
+    <button class="bn" onclick="go('fc')"><div class="bn-ico"><svg viewBox="0 0 22 22" fill="none"><rect x="3" y="6" width="14" height="10" rx="2" stroke="#4cc9f0" stroke-width="1.2" fill="rgba(76,201,240,0.1)"/><text x="8.5" y="13.5" font-family="monospace" font-size="6.5" fill="#4cc9f0">?</text></svg></div>Kad</button>
+    <button class="bn" onclick="go('kuiz')"><div class="bn-ico"><svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8.5" stroke="#f72585" stroke-width="1.2" fill="rgba(247,37,133,0.06)"/><circle cx="11" cy="11" r="4" fill="none" stroke="#f72585" stroke-width="0.9" opacity="0.6"/><circle cx="11" cy="11" r="1.5" fill="#f72585"/></svg></div>Kuiz</button>
+    <button class="bn" onclick="go('gamif')"><div class="bn-ico"><svg viewBox="0 0 22 22" fill="none"><path d="M6 3 L16 3 L16 13 C16 16.5 13.5 19 11 19 C8.5 19 6 16.5 6 13 Z" stroke="#d4a843" stroke-width="1.1" fill="rgba(212,168,67,0.1)"/><polygon points="11,5.5 12,8.5 15,8.5 12.5,10.5 13.5,13.5 11,11.5 8.5,13.5 9.5,10.5 7,8.5 10,8.5" fill="#d4a843" opacity="0.85"/></svg></div>Gamif</button>
+    <button class="bn" onclick="toggleChat()"><div class="bn-ico"><svg viewBox="0 0 22 22" fill="none"><circle cx="9" cy="9" r="4.5" stroke="#00f5d4" stroke-width="1.4"/><circle cx="13" cy="13" r="4.5" stroke="#f72585" stroke-width="1.4"/><circle cx="11" cy="11" r="2" fill="#ffd60a"/></svg></div>AI</button>
+  </div>
+</nav>
+
+<!-- ══ AI CHAT FAB ══ -->
+<div class="chat-fab" id="chatFab" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="5.5" stroke="#00f5d4" stroke-width="1.8"/><circle cx="15" cy="15" r="5.5" stroke="#f72585" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="#ffd60a"/><line x1="9" y1="3" x2="9" y2="5" stroke="#00f5d4" stroke-width="1.2"/><line x1="15" y1="19" x2="15" y2="21" stroke="#f72585" stroke-width="1.2"/></svg>
+</div>
+
+<!-- ══ AI CHAT PANEL ══ -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div>
+      <div class="chat-htitle">🤖 AI PEMBANTU SEJARAH</div>
+      <div class="chat-status"><div class="chat-dot"></div>DALAM TALIAN · SEJARAH T4</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-typing" id="chatTyping">AI sedang menaip...</div>
+  <div class="chat-suggest" id="chatSuggest">
+    <span class="chat-sug" onclick="askAI('Apakah ciri negara bangsa Melaka?')">Negara bangsa Melaka</span>
+    <span class="chat-sug" onclick="askAI('Siapakah Gandhi?')">Gandhi</span>
+    <span class="chat-sug" onclick="askAI('Bila Jepun mendarat di Tanah Melayu?')">Pendudukan Jepun</span>
+    <span class="chat-sug" onclick="askAI('Apakah Malayan Union?')">Malayan Union</span>
+    <span class="chat-sug" onclick="askAI('Bila kemerdekaan Tanah Melayu?')">Kemerdekaan 1957</span>
+  </div>
+  <div class="chat-inp-row">
+    <input class="chat-inp" id="chatInp" placeholder="Tanya soalan sejarah..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">HANTAR</button>
+  </div>
+</div>
+
+<!-- ══ MODAL TOKOH ══ -->
+<div class="modal" id="tokohModal" onclick="closeModal(event)">
+  <div class="mbox" id="mboxContent"></div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ══════════════════════════════════════════
+// DATA: BABS (10 BAB SEJARAH T4)
+// ══════════════════════════════════════════
+const CHAPS=[
+  {id:1,title:'Warisan Negara Bangsa',tags:['Kesultanan Melaka','Hukum Kanun','Pentadbiran'],
+   nota:['Kerajaan Alam Melayu membuktikan <span class="kw">negara bangsa</span> telah wujud sebelum kedatangan Barat.','4 ciri: <span class="kw">Raja, Undang-undang, Wilayah Pengaruh, Rakyat</span>.','Sistem pentadbiran <span class="kw">Pembesar Empat Lipatan</span>: Bendahara, Penghulu Bendahari, Temenggung, Laksamana.','<span class="kw">Hukum Kanun Melaka</span> — 44 fasal; <span class="kw">Undang-Undang Laut Melaka</span> — mengawal perdagangan dan pertikaian.','<span class="kw">Bendahara Tun Perak</span> berkhidmat untuk 4 orang Sultan — pembesar paling berpengaruh dalam sejarah Melaka.'],
+   tl:[{y:'Abad 7',t:'Srivijaya berkembang berpusat di Palembang'},{y:'Abad 15',t:'Kesultanan Melayu Melaka mencapai kegemilangan'},{y:'1511',t:'Portugis menakluk Melaka'}],
+   cards:[{t:'fakta',q:'Apakah 4 ciri utama negara bangsa Alam Melayu?',a:'Raja · Undang-undang · Wilayah Pengaruh · Rakyat'},{t:'fakta',q:'Berapa fasal dalam Hukum Kanun Melaka?',a:'44 fasal — merangkumi jenayah, kekeluargaan, ekonomi dan bidang kuasa sultan'},{t:'tokoh',q:'Siapakah Bendahara Tun Perak?',a:'Berkhidmat untuk 4 orang Sultan Melaka — pembesar paling berpengaruh dalam sejarah Kesultanan Melayu Melaka'},{t:'kbat',q:'Mengapa Pembesar Empat Lipatan dianggap canggih?',a:'Mengagihkan kuasa secara sistematik, mengelakkan penyalahgunaan kuasa dan mewujudkan sistem semak serta imbang.'}],
+   kuiz:{A:[{q:'Pembesar yang menjaga keselamatan laut Melaka ialah?',o:['Bendahara','Temenggung','Laksamana','Syahbandar'],a:2},{q:'Berapa fasal dalam Hukum Kanun Melaka?',o:['24','34','44','54'],a:2}],B:[{q:'Mengapa Dinasti Ming menghantar utusan ke Melaka?',o:['Untuk menyerang Melaka','Untuk mengeratkan hubungan diplomatik','Untuk berdagang sahaja','Untuk menakluk'],a:1}],C:[{q:'Mengapa Pembesar Empat Lipatan lebih cekap berbanding pemerintahan mutlak?',o:['Tiada sultan','Mengagihkan kuasa secara sistematik — mengelakkan penyalahgunaan','Pembesar boleh jadi sultan','Hapus undang-undang'],a:1}]}},
+  {id:2,title:'Kebangkitan Nasionalisme',tags:['Nasionalisme','Asia','Tanah Melayu'],
+   nota:['<span class="kw">Nasionalisme</span> ialah perasaan cinta mendalam terhadap bangsa dan negara; gerakan untuk bebas daripada penjajahan.','Bermula dengan <span class="kw">Revolusi Perancis (1789)</span> — idea kebebasan, persamaan dan persaudaraan.','Gandhi — <span class="kw">satyagraha</span>, non-cooperation dan civil disobedience menentang British di India.','Sun Yat-sen — <span class="kw">Tiga Prinsip Rakyat</span>; Revolusi 1911 menumbangkan Dinasti Manchu China.','<span class="kw">KMS (1926)</span> dan <span class="kw">KMM (1938)</span> — organisasi nasionalisme Melayu yang pertama di Tanah Melayu.'],
+   tl:[{y:'1789',t:'Revolusi Perancis — idea kebebasan dan persamaan'},{y:'1911',t:'Revolusi China oleh Sun Yat-sen'},{y:'1926',t:'KMS (Kesatuan Melayu Singapura) ditubuhkan'},{y:'1938',t:'KMM (Kesatuan Melayu Muda) ditubuhkan oleh Ibrahim Yaakob'}],
+   cards:[{t:'fakta',q:'Apakah maksud nasionalisme?',a:'Perasaan cinta mendalam terhadap bangsa dan negara; gerakan untuk bebas daripada penjajahan.'},{t:'tokoh',q:'Apakah sumbangan Gandhi kepada perjuangan nasionalisme?',a:'Memperkenalkan satyagraha, non-cooperation dan civil disobedience menentang British India.'},{t:'kbat',q:'Mengapa kaedah perjuangan Gandhi lebih berkesan berbanding perjuangan bersenjata?',a:'Mendapat simpati dunia dan meletakkan British dalam kedudukan moral yang lemah di mata antarabangsa.'}],
+   kuiz:{A:[{q:'Di mana nasionalisme moden bermula?',o:['Asia','Afrika','Eropah','Amerika Latin'],a:2},{q:'Tahun berapa KMS ditubuhkan?',o:['1916','1926','1936','1946'],a:1}],B:[{q:'Apakah Tiga Prinsip Rakyat Sun Yat-sen?',o:['Nasionalisme, Demokrasi, Kebajikan Sosial','Agama, Tentera, Ekonomi','Bahasa, Budaya, Wilayah','Keadilan, Persamaan, Kebebasan'],a:0}],C:[{q:'Mengapa nasionalisme di Tanah Melayu lebih lambat berkembang berbanding India?',o:['Melayu tidak mahu merdeka','Pembahagian pentadbiran British menyebabkan kesedaran nasionalisme lebih perlahan','Tiada pemimpin Melayu','British lebih baik dari Melayu'],a:1}]}},
+  {id:3,title:'Konflik Dunia dan Pendudukan Jepun',tags:['Perang Dunia','Jepun','MPAJA'],
+   nota:['<span class="kw">Perang Dunia Kedua (1939–1945)</span>: Jerman menyerang Poland pada 1 September 1939.','Jepun mendarat di <span class="kw">Kota Bharu, Kelantan</span> pada 8 Disember 1941 — sehari selepas serangan Pearl Harbor.','<span class="kw">Singapura jatuh</span> pada 15 Februari 1942 — "kekalahan terbesar Britain dalam sejarah".','Dasar Jepun: <span class="kw">Kempen 3A</span> — Nippon Cahaya Asia, Nippon Pelindung Asia, Nippon Pemimpin Asia.','Jepun menyerah kalah selepas bom atom di <span class="kw">Hiroshima (6 Ogos)</span> dan <span class="kw">Nagasaki (9 Ogos 1945)</span>.'],
+   tl:[{y:'8 Dis 1941',t:'Jepun mendarat di Pantai Kota Bharu, Kelantan'},{y:'15 Feb 1942',t:'Singapura jatuh ke tangan Jepun'},{y:'15 Ogos 1945',t:'Jepun menyerah kalah selepas bom atom'}],
+   cards:[{t:'fakta',q:'Bilakah Jepun mendarat di Tanah Melayu?',a:'8 Disember 1941 — di Pantai Kota Bharu, Kelantan (sehari selepas serangan Pearl Harbor).'},{t:'fakta',q:'Apakah Kempen 3A Jepun?',a:'"Nippon Cahaya Asia, Nippon Pelindung Asia, Nippon Pemimpin Asia" — propaganda Jepun.'},{t:'kbat',q:'Bagaimana pendudukan Jepun mengubah pandangan rakyat Tanah Melayu tentang British?',a:'Memecahkan mitos keunggulan British — rakyat sedar bahawa British boleh dikalahkan dan mereka mampu memerintah sendiri.'}],
+   kuiz:{A:[{q:'Di mana tentera Jepun mendarat pertama kali di Tanah Melayu?',o:['Kuala Lumpur','Kota Bharu, Kelantan','Johor Bahru','Pulau Pinang'],a:1},{q:'Bilakah Singapura jatuh ke tangan Jepun?',o:['15 Jan 1942','15 Feb 1942','15 Mac 1942','15 Apr 1942'],a:1}],B:[{q:'Mengapa kejatuhan Singapura penting dari sudut perkembangan nasionalisme?',o:['Peristiwa biasa sahaja','Membuktikan British boleh dikalahkan — rakyat yakin boleh memerintah sendiri','Menyebabkan kemerdekaan terus','Memperkuat kedudukan British'],a:1}],C:[{q:'Nilaikan kesan jangka panjang pendudukan Jepun terhadap perjuangan kemerdekaan.',o:['Tiada kesan langsung','Mempercepat nasionalisme; rakyat yakin mampu memerintah sendiri tanpa penjajah','Jepun menghalang nasionalisme','Nasionalisme Melayu menurun selepas Jepun'],a:1}]}},
+  {id:4,title:'Era Peralihan Kuasa British',tags:['Malayan Union','UMNO','BMA'],
+   nota:['<span class="kw">BMA (British Military Administration)</span> mengambil alih Tanah Melayu selepas Jepun menyerah kalah (1945).','<span class="kw">Malayan Union (1946)</span> — menghapuskan kuasa Raja-Raja Melayu; mendapat tentangan kuat orang Melayu.','<span class="kw">Dato\' Onn Jaafar</span> menubuhkan <span class="kw">UMNO (11 Mei 1946)</span> untuk menentang Malayan Union secara bersatu.','Malayan Union dimansuhkan pada tahun <span class="kw">1948</span> — digantikan Persekutuan Tanah Melayu.'],
+   tl:[{y:'1945',t:'BMA mengambil alih Tanah Melayu selepas Jepun menyerah'},{y:'1946',t:'Malayan Union — bantahan orang Melayu'},{y:'11 Mei 1946',t:'UMNO ditubuhkan oleh Dato\' Onn Jaafar'},{y:'1948',t:'Malayan Union dimansuhkan'}],
+   cards:[{t:'fakta',q:'Apakah ciri utama Malayan Union yang ditentang orang Melayu?',a:'Menghapuskan kuasa Raja-Raja Melayu dan memberi kewarganegaraan mudah kepada semua kaum.'},{t:'tokoh',q:'Siapakah Dato\' Onn Jaafar dan apakah sumbangan beliau?',a:'Pengasas UMNO (11 Mei 1946) yang memimpin bantahan bersatu menentang Malayan Union.'},{t:'kbat',q:'Mengapa orang Melayu begitu kuat menentang Malayan Union?',a:'Ia mengancam kedaulatan raja, hak istimewa Melayu, identiti dan jati diri Melayu sebagai tuan tanah asal.'}],
+   kuiz:{A:[{q:'Bilakah UMNO ditubuhkan?',o:['11 Mei 1944','11 Mei 1946','11 Mei 1948','11 Mei 1950'],a:1},{q:'Siapakah pengasas UMNO?',o:['Tunku Abdul Rahman','Hussein Onn','Dato\' Onn Jaafar','Abdul Razak'],a:2}],B:[{q:'Mengapakah Malayan Union ditentang oleh orang Melayu?',o:['Tiada sebab yang kukuh','Menghapuskan kuasa raja dan mengancam hak serta identiti Melayu','Meningkatkan cukai yang berat','Melarang penggunaan bahasa Melayu'],a:1}],C:[{q:'Nilaikan strategi Dato\' Onn Jaafar dalam menentang Malayan Union.',o:['Tiada pelajaran yang boleh diambil','Gabungan tekanan rakyat bersatu dan diplomasi tanpa kekerasan yang berkesan','Menggunakan pendekatan kekerasan','Berkompromi terus dengan British'],a:1}]}},
+  {id:5,title:'Persekutuan Tanah Melayu 1948',tags:['PTM 1948','Persekutuan','Perlembagaan'],
+   nota:['<span class="kw">PTM 1948</span> menggantikan Malayan Union yang dimansuhkan pada 1 Februari 1948.','Kuasa <span class="kw">Raja-Raja Melayu dipulihkan</span>; Keistimewaan Melayu diakui secara rasmi dalam perlembagaan.','<span class="kw">9 negeri Melayu + 2 Penempatan Selat</span> (Pulau Pinang dan Melaka). Singapura tidak termasuk.','PTM 1948 menjadi asas penting kepada <span class="kw">Kemerdekaan Tanah Melayu 1957</span>.'],
+   tl:[{y:'1 Feb 1948',t:'Persekutuan Tanah Melayu 1948 diisytiharkan'},{y:'1948',t:'Darurat diisytiharkan pada 16 Jun 1948'}],
+   cards:[{t:'fakta',q:'Berapa negeri yang terlibat dalam PTM 1948?',a:'9 negeri Melayu + 2 Penempatan Selat (Pulau Pinang dan Melaka) = 11 wilayah. Singapura tidak termasuk.'},{t:'kbat',q:'Mengapa PTM 1948 dianggap penting sebagai asas kepada kemerdekaan?',a:'PTM memulihkan kedaulatan raja dan hak Melayu — meletakkan asas kepada Perlembagaan Persekutuan 1957.'}],
+   kuiz:{A:[{q:'PTM 1948 ditubuhkan pada tarikh?',o:['1 Jan 1948','1 Feb 1948','1 Mac 1948','1 Apr 1948'],a:1},{q:'Negara yang TIDAK termasuk dalam PTM 1948?',o:['Perak','Singapura','Pulau Pinang','Melaka'],a:1}],B:[{q:'Bagaimana PTM 1948 berbeza daripada Malayan Union dari segi hak Melayu?',o:['Tiada perbezaan','PTM memulihkan kuasa Raja Melayu dan mengiktiraf hak istimewa Melayu','PTM menghapuskan lebih banyak kuasa raja','Raja mendapat lebih kuasa daripada British'],a:1}],C:[{q:'Nilaikan kepentingan PTM 1948 sebagai batu loncatan kemerdekaan Tanah Melayu.',o:['PTM tidak penting untuk kemerdekaan','Memulihkan maruah Melayu dan membina rangka perlembagaan asas — penting untuk kemerdekaan','PTM menangguhkan kemerdekaan','PTM menghalang proses kemerdekaan'],a:1}]}},
+  {id:6,title:'Ancaman Komunis dan Darurat',tags:['PKM','Darurat','Rancangan Briggs'],
+   nota:['<span class="kw">Darurat diisytiharkan</span> pada 16 Jun 1948 ekoran serangan Parti Komunis Malaya (PKM).','<span class="kw">Rancangan Briggs (1950)</span>: pindahkan rakyat ke <span class="kw">Kampung Baru</span> untuk memutuskan bekalan PKM.','<span class="kw">General Templer</span> — strategi "hati dan minda" (hearts and minds) untuk memenangi sokongan rakyat.','Darurat tamat pada <span class="kw">31 Julai 1960</span> — PKM gagal mencapai matlamat mereka.'],
+   tl:[{y:'16 Jun 1948',t:'Darurat diisytiharkan'},{y:'1950',t:'Rancangan Briggs dilaksanakan'},{y:'1952',t:'General Templer dilantik — strategi hati dan minda'},{y:'31 Jul 1960',t:'Darurat ditamatkan'}],
+   cards:[{t:'fakta',q:'Bilakah Darurat diisytiharkan di Tanah Melayu?',a:'16 Jun 1948 — ekoran serangan PKM ke atas estet getah dan pembunuhan pegawai British.'},{t:'fakta',q:'Apakah Rancangan Briggs dan tujuannya?',a:'Memindahkan rakyat ke Kampung Baru untuk memutuskan bekalan makanan, wang dan maklumat kepada PKM.'},{t:'kbat',q:'Mengapa strategi "hati dan minda" General Templer berkesan mengatasi PKM?',a:'Menggabungkan operasi tentera dengan pembangunan awam — memenangi sokongan hati rakyat adalah kunci kejayaan.'}],
+   kuiz:{A:[{q:'Bilakah Darurat diisytiharkan di Tanah Melayu?',o:['16 Jun 1945','16 Jun 1948','16 Jun 1950','16 Jun 1952'],a:1},{q:'Darurat ditamatkan pada tarikh?',o:['31 Jul 1957','31 Jul 1960','31 Jul 1963','31 Jul 1965'],a:1}],B:[{q:'Mengapakah Rancangan Briggs berjaya melemahkan PKM?',o:['Tiada kesan ketara','Memutuskan bekalan makanan, wang dan maklumat PKM daripada penduduk kampung','PKM menjadi lebih kuat','Rakyat tidak mematuhi arahan'],a:1}],C:[{q:'Nilaikan strategi "hati dan minda" General Templer dalam menangani ancaman PKM.',o:['Strategi tidak berkesan langsung','Gabungan operasi tentera dengan pembangunan — berkesan memenangi sokongan rakyat dan mengasingkan PKM','Hanya bergantung pada keganasan tentera','Hanya melalui rundingan semata-mata'],a:1}]}},
+  {id:7,title:'Usaha ke Arah Kemerdekaan',tags:['JHK','Sistem Ahli','Parti Perikatan'],
+   nota:['<span class="kw">JHK (Jawatankuasa Hubungan Kaum 1949)</span> — mewujudkan persefahaman antara kaum di Tanah Melayu.','<span class="kw">Sistem Ahli (1951)</span>: orang tempatan dilantik dalam kabinet — pengalaman memerintah sendiri.','<span class="kw">Parti Perikatan</span> (UMNO-MCA-MIC) — model kerjasama unik antara kaum yang menjadi asas Malaysia.'],
+   tl:[{y:'1949',t:'JHK (Jawatankuasa Hubungan Kaum) ditubuhkan'},{y:'1951',t:'Sistem Ahli dilaksanakan'},{y:'1954',t:'Parti Perikatan ditubuhkan secara rasmi'}],
+   cards:[{t:'tokoh',q:'Siapakah Tunku Abdul Rahman dan apakah peranannya?',a:'"Bapa Malaysia" — memimpin Parti Perikatan dan rundingan kemerdekaan di London.'},{t:'kbat',q:'Mengapakah Parti Perikatan dianggap unik dalam konteks Asia?',a:'Model kerjasama pelbagai kaum yang jarang berjaya — perpaduan melalui toleransi dan kompromi adalah unik dalam dunia pasca perang.'}],
+   kuiz:{A:[{q:'Parti Perikatan terdiri daripada?',o:['UMNO sahaja','UMNO dan MCA','UMNO, MCA dan MIC','UMNO, MCA, MIC dan Gerakan'],a:2}],B:[{q:'Mengapa Sistem Ahli 1951 penting dalam persediaan kemerdekaan?',o:['Tidak penting langsung','Mendedahkan dan melatih pemimpin tempatan kepada pentadbiran — persediaan untuk memerintah sendiri','British memaksa pelaksanaannya','Gagal sepenuhnya dalam tujuannya'],a:1}],C:[{q:'Analisis mengapa kerjasama Parti Perikatan dianggap luar biasa dalam konteks sejarah Asia.',o:['Kerjasama seperti ini biasa di Asia','Di tengah konflik kaum di negara lain, Malaya membuktikan pelbagai kaum boleh berpolitik bersama secara aman','Tiada pencapaian penting','Dipaksa oleh British untuk bekerjasama'],a:1}]}},
+  {id:8,title:'Pilihan Raya',tags:['PRU 1955','Perikatan','Demokrasi'],
+   nota:['<span class="kw">PRU Pertama (1955)</span> — Parti Perikatan menang 51 daripada 52 kerusi yang dipertandingkan.','<span class="kw">Tunku Abdul Rahman</span> dilantik sebagai Ketua Menteri (Chief Minister) pertama PTM.','Kemenangan besar PRU 1955 memberi mandat kuat kepada Perikatan untuk menuntut kemerdekaan daripada British.'],
+   tl:[{y:'1952',t:'PRU Majlis Bandaran KL — ujian demokrasi pertama'},{y:'1955',t:'PRU Pertama Tanah Melayu — Perikatan menang 51/52 kerusi'}],
+   cards:[{t:'fakta',q:'Apakah keputusan PRU 1955?',a:'Parti Perikatan menang 51 daripada 52 kerusi — mandat rakyat yang kuat untuk menuntut kemerdekaan.'},{t:'kbat',q:'Mengapakah kemenangan besar PRU 1955 penting dalam perjuangan kemerdekaan?',a:'Mandat rakyat yang jelas menjadikan British sukar menolak tuntutan kemerdekaan yang demokratik dan sah.'}],
+   kuiz:{A:[{q:'Berapa kerusi yang dimenangi Perikatan dalam PRU 1955?',o:['41','46','51','56'],a:2},{q:'Siapakah Ketua Menteri pertama PTM selepas PRU 1955?',o:['Abdul Razak','Tunku Abdul Rahman','Hussein Onn','Dato\' Onn'],a:1}],B:[{q:'Mengapakah kemenangan besar Parti Perikatan dalam PRU 1955 penting?',o:['Tiada kepentingan khusus','Memberikan mandat rakyat yang jelas untuk menuntut kemerdekaan daripada British','PKM menjadi lebih kuat selepas itu','British tidak mengiktiraf keputusan pilihan raya'],a:1}],C:[{q:'Nilaikan kepentingan PRU 1955 dalam pembinaan budaya demokrasi Malaysia.',o:['PRU 1955 tidak penting','PRU 1955 mendidik rakyat berdemokrasi dan membina asas sistem politik Malaysia yang mapan','PRU 1955 menyebabkan konflik kaum','Hanya satu prosedur yang dipaksa British'],a:1}]}},
+  {id:9,title:'Perlembagaan Persekutuan 1957',tags:['Suruhanjaya Reid','Kontrak Sosial','1957'],
+   nota:['<span class="kw">Suruhanjaya Reid</span> (Lord William Reid) — merangka Perlembagaan Persekutuan Tanah Melayu 1957.','<span class="kw">Yang di-Pertuan Agong</span> sebagai ketua negara; <span class="kw">Perdana Menteri</span> sebagai ketua kerajaan.','<span class="kw">Kontrak Sosial</span>: Kerakyatan untuk bukan Melayu ↔ Hak Istimewa Melayu dikekalkan.','Agama Islam sebagai <span class="kw">agama rasmi</span>; Bahasa Melayu sebagai <span class="kw">bahasa kebangsaan</span>.'],
+   tl:[{y:'1956',t:'Suruhanjaya Reid ditubuhkan di London'},{y:'1957',t:'Perlembagaan Persekutuan digubal dan berkuat kuasa'}],
+   cards:[{t:'fakta',q:'Apakah yang dimaksudkan dengan Kontrak Sosial?',a:'Bukan Melayu diberi kewarganegaraan dalam pertukaran untuk Hak Istimewa Melayu, Islam sebagai agama rasmi dan Bahasa Melayu sebagai bahasa kebangsaan.'},{t:'kbat',q:'Mengapakah Perlembagaan 1957 dianggap bijak dan seimbang?',a:'Menyeimbangkan kepentingan pelbagai kaum — kerakyatan terbuka untuk bukan Melayu, keistimewaan untuk Melayu — model tolak ansur yang menjadi asas perpaduan.'}],
+   kuiz:{A:[{q:'Siapakah yang mengetuai Suruhanjaya Reid?',o:['Tunku Abdul Rahman','Lord William Reid','Dato\' Onn','General Templer'],a:1},{q:'Apakah bahasa kebangsaan yang termaktub dalam Perlembagaan 1957?',o:['Bahasa Inggeris','Bahasa Melayu','Bahasa Cina','Bahasa Tamil'],a:1}],B:[{q:'Apakah yang dimaksudkan dengan Kontrak Sosial dalam Perlembagaan 1957?',o:['Kontrak perniagaan biasa','Bukan Melayu diberi kerakyatan; hak istimewa Melayu, Islam dan Bahasa Melayu dikekalkan','Kontrak pekerjaan antara kaum','Perjanjian ketenteraan antara kaum'],a:1}],C:[{q:'Mengapakah Perlembagaan Persekutuan 1957 masih relevan hingga hari ini?',o:['Perlembagaan tidak lagi relevan','Meletakkan asas demokrasi berperlembagaan dan keseimbangan hak pelbagai kaum yang masih diperlukan','Perlu ditukar sepenuhnya','Hanya relevan pada tahun 1957 sahaja'],a:1}]}},
+  {id:10,title:'Pemasyhuran Kemerdekaan',tags:['Merdeka','31 Ogos 1957','Patriotisme'],
+   nota:['<span class="kw">31 Ogos 1957</span> — Tunku Abdul Rahman mengisytiharkan kemerdekaan di Stadium Merdeka, Kuala Lumpur.','Laungan <span class="kw">"Merdeka!" sebanyak 7 kali</span> menggema ke seluruh negara dan dunia.','<span class="kw">Jalur Gemilang</span> dikibarkan untuk pertama kalinya menggantikan Union Jack British.','<span class="kw">Malaysia</span> dibentuk pada 16 September 1963 — Sabah, Sarawak dan Singapura menyertai Persekutuan.','Singapura berpisah daripada Malaysia pada <span class="kw">9 Ogos 1965</span> dan menjadi negara merdeka.'],
+   tl:[{y:'31 Ogos 1957',t:'Pemasyhuran Kemerdekaan di Stadium Merdeka'},{y:'16 Sep 1963',t:'Malaysia dibentuk — Sabah dan Sarawak menyertai'},{y:'9 Ogos 1965',t:'Singapura berpisah daripada Malaysia'}],
+   cards:[{t:'fakta',q:'Bilakah kemerdekaan Tanah Melayu diisytiharkan?',a:'31 Ogos 1957 di Stadium Merdeka, Kuala Lumpur — Tunku Abdul Rahman melaungkan "Merdeka!" sebanyak 7 kali.'},{t:'kbat',q:'Adakah kemerdekaan 1957 hadiah British atau hasil perjuangan rakyat?',a:'Hasil perjuangan: bantahan Malayan Union 1946, kemenangan PRU 1955 dan rundingan London semuanya memaksa British berunding dan bersetuju untuk memberi kemerdekaan.'}],
+   kuiz:{A:[{q:'Bilakah kemerdekaan Tanah Melayu diisytiharkan?',o:['31 Ogos 1955','31 Ogos 1957','31 Ogos 1960','31 Ogos 1963'],a:1},{q:'Berapa kali Tunku Abdul Rahman melaungkan "Merdeka!"?',o:['3 kali','5 kali','7 kali','9 kali'],a:2}],B:[{q:'Apakah kepentingan Jalur Gemilang dikibarkan pada 31 Ogos 1957?',o:['Hanya tradisi semata-mata','Melambangkan hak menentukan nasib sendiri sebagai negara bangsa yang berdaulat','Bendera yang cantik sahaja','Arahan dan kehendak British'],a:1}],C:[{q:'Apakah tanggungjawab generasi muda terhadap kemerdekaan yang diperoleh?',o:['Tiada tanggungjawab khusus','Menghargai pengorbanan pejuang, mempertahankan perpaduan dan menyumbang kepada kemajuan negara','Hanya perlu menyambut 31 Ogos setiap tahun','Sepenuhnya tanggungjawab kerajaan'],a:1}]}},
+];
+
+// ══════════════════════════════════════════
+// DATA: TOKOH SEJARAH (20 Tokoh)
+// ══════════════════════════════════════════
+const TOKOH=[
+  {id:1,name:'Bendahara Tun Perak',negara:'🏛️ Kesultanan Melayu Melaka',bab:'Bab 1',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Tun_Perak_statue.jpg/440px-Tun_Perak_statue.jpg',emoji:'👘',tc:'t-g',tags:['Pentadbiran','Melaka'],latar:'Bendahara paling berpengaruh dalam sejarah Kesultanan Melayu Melaka — berkhidmat untuk 4 orang Sultan: Muzaffar Shah, Mansur Shah, Alauddin Riayat Shah dan Mahmud Shah.',sumbangan:['Mengukuhkan sistem pentadbiran Pembesar Empat Lipatan','Memimpin tentera Melaka menentang Siam dan musuh-musuh lain','Memperluas wilayah pengaruh Melaka melalui peperangan dan diplomasi','Memastikan kestabilan politik dan ekonomi Melaka selama beberapa dekad'],pengajaran:'Kepimpinan yang berintegriti, setia dan berdedikasi adalah asas kepada kemakmuran sesebuah negara.'},
+  {id:2,name:'Laksamana Cheng Ho',negara:'🇨🇳 Dinasti Ming, China',bab:'Bab 1',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/ZhengHe.jpg/440px-ZhengHe.jpg',emoji:'⛵',tc:'t-b',tags:['Diplomasi','China'],latar:'Laksamana besar Dinasti Ming yang memimpin pelayaran besar-besaran ke seluruh Asia dan Afrika antara 1405–1433. Melawat Kesultanan Melayu Melaka beberapa kali dan memperkukuhkan hubungan China-Melaka.',sumbangan:['Mempererat hubungan diplomatik antara Dinasti Ming China dan Kesultanan Melayu Melaka','Membuktikan pengiktirafan China terhadap kedaulatan Kesultanan Melayu Melaka','Membawa hadiah dan hubungan perdagangan yang mengukuhkan kedudukan Melaka','Perlindungan China menghalang serangan Siam ke atas Melaka'],pengajaran:'Diplomasi dan hubungan antarabangsa yang baik adalah senjata terkuat sesebuah negara.'},
+  {id:3,name:'Mahatma Gandhi',negara:'🇮🇳 India',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/440px-Mahatma-Gandhi%2C_studio%2C_1931.jpg',emoji:'🕊️',tc:'t-b',tags:['Non-violence','India'],latar:'Pemimpin utama gerakan kemerdekaan India yang menggunakan kaedah perjuangan tanpa kekerasan. Nama penuhnya Mohandas Karamchand Gandhi. Dilahirkan 2 Oktober 1869 dan dibunuh 30 Januari 1948.',sumbangan:['Memperkenalkan konsep satyagraha (berpaut pada kebenaran) sebagai senjata perjuangan','Memimpin gerakan non-cooperation (1920) menentang pemerintahan British di India','Memimpin Gerakan Pembangkangan Sivil (1930) yang menggoncang empayar British','Menyatukan rakyat India berbilang kaum dan agama dalam perjuangan kemerdekaan','Menjadi inspirasi kepada pemimpin nasionalis di seluruh dunia termasuk Tanah Melayu'],pengajaran:'Kebenaran dan keteguhan hati boleh mengalahkan kekuatan senjata — perjuangan tanpa kekerasan adalah antara perjuangan paling mulia dalam sejarah manusia.'},
+  {id:4,name:'Dr. Sun Yat-sen',negara:'🇨🇳 China',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Sun_Yat-sen_1912.jpg/440px-Sun_Yat-sen_1912.jpg',emoji:'🌟',tc:'t-b',tags:['Revolusi China','Tiga Prinsip'],latar:'"Bapa China Moden" — tokoh revolusi yang menumbangkan Dinasti Manchu melalui Revolusi 1911 dan menubuhkan Republik China. Mengemukakan Tiga Prinsip Rakyat sebagai asas pemerintahan.',sumbangan:['Mengemukakan Tiga Prinsip Rakyat: Nasionalisme, Demokrasi dan Kebajikan Sosial','Memimpin Revolusi China 1911 yang berjaya menumbangkan Dinasti Manchu','Menubuhkan Liga Bersatu (Tongmeng Hui) pada tahun 1905','Menjadi inspirasi kepada gerakan nasionalisme di seluruh Asia Tenggara'],pengajaran:'Visi yang jelas dan keteguhan dalam perjuangan boleh mengubah sejarah sesebuah bangsa.'},
+  {id:5,name:'Jose Rizal',negara:'🇵🇭 Filipina',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Jose_rizal_01.jpg/440px-Jose_rizal_01.jpg',emoji:'✍️',tc:'t-p',tags:['Filipina','Penulisan'],latar:'Pahlawan nasional Filipina yang menggunakan penulisan sebagai senjata menentang penjajahan Sepanyol. Dilahirkan 19 Jun 1861 dan dihukum bunuh oleh Sepanyol pada 30 Disember 1896.',sumbangan:['Menulis "Noli Me Tangere" (1887) yang mendedahkan kezaliman penjajah Sepanyol','Menulis "El Filibusterismo" (1891) yang menyeru perjuangan kemerdekaan','Menubuhkan Liga Filipina (1892) sebagai organisasi nasionalisme','Menjadi inspirasi kepada gerakan nasionalisme di seluruh Asia Tenggara'],pengajaran:'Pena lebih tajam dari pedang — penulisan yang bijak boleh mengubah pandangan dunia.'},
+  {id:6,name:'Soekarno',negara:'🇮🇩 Indonesia',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Sukarno-1949.jpg/440px-Sukarno-1949.jpg',emoji:'👊',tc:'t-v',tags:['Indonesia','Kemerdekaan'],latar:'Presiden pertama Indonesia dan bapa kemerdekaan Indonesia. Memimpin perjuangan kemerdekaan melalui PNI dan mengisytiharkan kemerdekaan pada 17 Ogos 1945 bersama Mohammad Hatta.',sumbangan:['Menubuhkan Partai Nasional Indonesia (PNI) pada tahun 1927','Mengisytiharkan kemerdekaan Indonesia pada 17 Ogos 1945','Mempromosikan Sumpah Pemuda (1928) yang menyatukan pelbagai suku Indonesia','Mengemukakan Pancasila sebagai falsafah negara Indonesia yang merdeka'],pengajaran:'Semangat yang membara dan kepimpinan yang berani diperlukan untuk memerdekakan sebuah bangsa.'},
+  {id:7,name:'Ibrahim Haji Yaakob',negara:'🇲🇾 Tanah Melayu',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/ms/thumb/a/a8/Ibrahim_Haji_Yaakob.jpg/440px-Ibrahim_Haji_Yaakob.jpg',emoji:'🗡️',tc:'t-v',tags:['KMM','Nasionalisme Melayu'],latar:'Tokoh nasionalis Melayu yang radikal. Menubuhkan Kesatuan Melayu Muda (KMM) pada 1938 — organisasi nasionalis Melayu pertama yang menentang British secara langsung.',sumbangan:['Menubuhkan Kesatuan Melayu Muda (KMM) pada Oktober 1938','Menyebarkan semangat nasionalisme Melayu melalui penulisan dan ceramah','Memimpin perjuangan menentang penjajahan British di Tanah Melayu','Mempromosikan idea perpaduan Melayu-Indonesia dalam konsep "Indonesia Raya"'],pengajaran:'Keberanian untuk menentang kezaliman adalah sifat mulia yang perlu dimiliki setiap pemimpin yang ikhlas.'},
+  {id:8,name:"Za'ba (Zainal Abidin Ahmad)",negara:'🇲🇾 Tanah Melayu',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/ms/thumb/5/5f/Zaba.jpg/440px-Zaba.jpg',emoji:'📚',tc:'t-g',tags:['Sastera','Pendidikan'],latar:'"Bapa Kesusasteraan Melayu Moden" — guru, penulis dan sarjana Bahasa Melayu yang menggunakan penulisan untuk membangkitkan kesedaran nasionalisme dalam kalangan orang Melayu.',sumbangan:['Menulis pelbagai karya yang membangkitkan semangat nasionalisme Melayu','Mengajar dan mendidik generasi muda di SITC (Sultan Idris Training College)','Memperjuangkan kemajuan bahasa dan sastera Melayu sebagai teras identiti bangsa','Menjadi suara masyarakat Melayu melalui penulisan dalam akhbar dan majalah'],pengajaran:'Ilmu dan penulisan adalah jalan paling berkekalan untuk memajukan sesebuah bangsa.'},
+  {id:9,name:"Dato' Onn Jaafar",negara:'🇲🇾 Tanah Melayu',bab:'Bab 4',img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Dato%27_Onn_bin_Jaafar.jpg/440px-Dato%27_Onn_bin_Jaafar.jpg",emoji:'⚖️',tc:'t-g',tags:['UMNO','Malayan Union'],latar:'Pemimpin Melayu paling berpengaruh pada era 1940-an. Dilahirkan 12 Februari 1895 di Johor Bahru. Pengasas UMNO dan pejuang hak orang Melayu yang gigih dan berwibawa.',sumbangan:['Menubuhkan UMNO pada 11 Mei 1946 untuk menentang Malayan Union','Menganjurkan Kongres Melayu Se-Malaya yang menyatukan orang Melayu','Berjaya meyakinkan Raja-Raja Melayu untuk menolak Malayan Union','Memimpin perjuangan diplomatik yang berjaya memansuhkan Malayan Union 1948'],pengajaran:'Kepimpinan yang berwibawa dan perjuangan yang teratur boleh mengubah keputusan kuasa penjajah.'},
+  {id:10,name:'Tunku Abdul Rahman',negara:'🇲🇾 Malaysia',bab:'Bab 7',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Tunku_Abdul_Rahman.jpg/440px-Tunku_Abdul_Rahman.jpg',emoji:'🎉',tc:'t-g',tags:['Bapa Malaysia','Kemerdekaan'],latar:'"Bapa Malaysia" — Perdana Menteri pertama Malaysia. Dilahirkan 8 Februari 1903 sebagai putera Raja Kedah. Mendapat pendidikan di Cambridge University dan memimpin kemerdekaan melalui rundingan.',sumbangan:['Memimpin Parti Perikatan ke kemenangan besar dalam PRU 1955 (51/52 kerusi)','Memimpin rundingan kemerdekaan dengan kerajaan British di London 1956','Mengisytiharkan kemerdekaan Tanah Melayu pada 31 Ogos 1957 di Stadium Merdeka','Mencetuskan idea pembentukan Malaysia yang menyatukan Sabah, Sarawak dan Singapura'],pengajaran:'Perpaduan, diplomasi dan kepimpinan yang inklusif adalah rahsia kejayaan membina sebuah negara yang merdeka.'},
+  {id:11,name:'Dr. Burhanuddin al-Helmi',negara:'🇲🇾 Tanah Melayu',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/ms/thumb/2/2c/Dr._Burhanuddin_al-Helmi.jpg/440px-Dr._Burhanuddin_al-Helmi.jpg',emoji:'🌙',tc:'t-v',tags:['Islam','Nasionalisme'],latar:'Tokoh nasionalis Melayu yang juga doktor perubatan. Presiden PMIP dan memperjuangkan nasionalisme Melayu berasaskan Islam. Dikenali sebagai "Pejuang Melayu Sejati".',sumbangan:['Mempelopori nasionalisme Melayu berasaskan nilai-nilai Islam','Menjadi Presiden PMIP (kini PAS) dan memimpin perjuangan politik berasaskan Islam','Menulis pelbagai artikel membangkitkan kesedaran nasionalisme Melayu','Menggabungkan elemen Islam dan nasionalisme dalam perjuangan kemerdekaan'],pengajaran:'Agama dan nasionalisme boleh menjadi kekuatan yang bersatu dalam perjuangan untuk keadilan.'},
+  {id:12,name:'Rosli Dhoby',negara:'🇲🇾 Sarawak',bab:'Bab 4',img:'https://upload.wikimedia.org/wikipedia/ms/thumb/0/00/Rosli_Dhoby.jpg/440px-Rosli_Dhoby.jpg',emoji:'⚔️',tc:'t-p',tags:['Sarawak','Pahlawan'],latar:'Pahlawan nasional Sarawak yang menjadi simbol penentangan terhadap penyerahan Sarawak kepada British. Pada 3 Disember 1949, menikam Gabenor kedua Sarawak. Dihukum mati 2 Mac 1950.',sumbangan:['Menjadi simbol penentangan rakyat Sarawak terhadap penyerahan kepada British','Tindakannya membangkitkan kesedaran nasionalisme dalam kalangan rakyat Sarawak','Membuktikan rakyat Sarawak tidak menerima penjajahan British secara sukarela','Dikenang sebagai hero nasional yang mengorbankan nyawa untuk maruah bangsa'],pengajaran:'Pengorbanan jiwa untuk maruah bangsa adalah antara tanda cinta yang paling murni kepada tanah air.'},
+  {id:13,name:'General Sir Gerald Templer',negara:'🇬🇧 British',bab:'Bab 6',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Gerald_Templer.jpg/440px-Gerald_Templer.jpg',emoji:'🎖️',tc:'t-b',tags:['Darurat','Hearts & Minds'],latar:'Pesuruhjaya Tinggi British ke Tanah Melayu (1952–1954) semasa zaman Darurat. Terkenal dengan strategi "hati dan minda" yang berjaya mengurangkan pengaruh PKM dengan berkesan.',sumbangan:['Memperkenalkan strategi "hati dan minda" — menggabungkan operasi tentera dengan pembangunan awam','Meningkatkan kecekapan pasukan keselamatan dalam menangani PKM','Mempercepat pembinaan kemudahan asas untuk memenangi sokongan rakyat','Strateginya menjadi model untuk operasi menentang insurgensi di seluruh dunia'],pengajaran:'Kemenangan dalam konflik bukan hanya tentang kekuatan senjata, tetapi tentang siapa yang lebih memahami keperluan rakyat.'},
+  {id:14,name:'Tun Abdul Razak Hussein',negara:'🇲🇾 Malaysia',bab:'Bab 7',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Tun_Abdul_Razak.jpg/440px-Tun_Abdul_Razak.jpg',emoji:'🌾',tc:'t-g',tags:['DEB','FELDA'],latar:'"Bapa Pembangunan Malaysia" — Perdana Menteri Malaysia yang kedua. Tangan kanan Tunku Abdul Rahman dalam perjuangan kemerdekaan dan pemimpin era pembangunan yang pesat.',sumbangan:['Memainkan peranan penting dalam perjuangan kemerdekaan sebagai pemimpin muda UMNO','Memperkenalkan Dasar Ekonomi Baru (DEB) pada 1971 untuk menyusun semula ekonomi','Menubuhkan FELDA untuk membantu pembangunan orang Melayu luar bandar','Menubuhkan ASEAN sebagai platform kerjasama serantau di Asia Tenggara'],pengajaran:'Pembangunan ekonomi yang saksama adalah tanggungjawab pemimpin kepada rakyatnya yang pelbagai.'},
+  {id:15,name:'Ahmad Boestamam',negara:'🇲🇾 Tanah Melayu',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/ms/thumb/f/f2/Ahmad_Boestamam.jpg/440px-Ahmad_Boestamam.jpg',emoji:'✊',tc:'t-v',tags:['API','PKMM'],latar:'Tokoh nasionalis Melayu yang radikal dan pengasas Angkatan Pemuda Insaf (API). Digelar "Singa Nasionalisme Melayu" kerana keberanian dan semangat juangnya yang membara.',sumbangan:['Menubuhkan Angkatan Pemuda Insaf (API) untuk membangkitkan semangat nasionalisme belia','Memperjuangkan kemerdekaan Tanah Melayu melalui PKMM dan API','Menyebarkan ideologi nasionalisme Melayu melalui penulisan dan ceramah yang berani','Menjadi suara orang Melayu bawahan dalam perjuangan melawan penjajahan British'],pengajaran:'Keberanian untuk bersuara menentang ketidakadilan adalah tanggungjawab setiap pemimpin yang ikhlas.'},
+  {id:16,name:"Dato' Maharaja Lela",negara:'🇲🇾 Perak',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/ms/thumb/3/3c/Maharajalela.jpg/440px-Maharajalela.jpg',emoji:'⚔️',tc:'t-p',tags:['Perak','Pahlawan'],latar:'Pembesar Perak yang memimpin penentangan terhadap campur tangan British. Terkenal kerana membunuh Residen British pertama Perak, J.W.W. Birch, pada 2 November 1875 di Pasir Salak.',sumbangan:['Memimpin penentangan rakyat Perak terhadap campur tangan British dalam hal ehwal Melayu','Menjadi simbol keberanian orang Melayu menentang penjajahan British','Membela maruah dan kedaulatan raja serta rakyat Perak daripada penguasaan asing','Dikenang sebagai pahlawan walaupun akhirnya dihukum gantung oleh British'],pengajaran:'Keberanian membela hak dan maruah bangsa adalah warisan yang tidak ternilai bagi generasi akan datang.'},
+  {id:17,name:'Tok Janggut (Haji Mohamed Said)',negara:'🇲🇾 Kelantan',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/ms/thumb/b/b2/Tok_Janggut.jpg/440px-Tok_Janggut.jpg',emoji:'🌟',tc:'t-p',tags:['Kelantan','Pemberontakan 1915'],latar:'Pahlawan rakyat Kelantan yang memimpin penentangan menentang penjajahan British pada 1915. Melancarkan Pemberontakan Pasir Puteh sebagai protes terhadap sistem percukaian British.',sumbangan:['Memimpin Pemberontakan Pasir Puteh 1915 menentang cukai dan pentadbiran British yang menindas','Menjadi simbol keberanian rakyat jelata menentang kezaliman penjajah','Membela kepentingan petani dan rakyat biasa Kelantan yang tertindas','Dikenang sebagai pahlawan rakyat yang sanggup mengorbankan nyawa untuk keadilan'],pengajaran:'Pemimpin sejati tidak semestinya lahir dari kalangan bangsawan — jiwa yang berani dan hati yang ikhlas sudah memadai.'},
+  {id:18,name:'Jawaharlal Nehru',negara:'🇮🇳 India',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Nehru_1948.jpg/440px-Nehru_1948.jpg',emoji:'🏛️',tc:'t-b',tags:['India','Perdana Menteri'],latar:'Perdana Menteri pertama India selepas kemerdekaan 1947. Rakan seperjuangan Gandhi yang memimpin India selepas merdeka dan terlibat dalam gerakan Non-Aligned yang mempengaruhi Asia.',sumbangan:['Memimpin India ke kemerdekaan bersama Gandhi menentang penjajahan British','Menjadi Perdana Menteri pertama India dan membina asas demokrasi negara terbesar di dunia','Memimpin gerakan Non-Aligned yang mempengaruhi dasar luar negara-negara Asia dan Afrika','Membangunkan polisi ekonomi dan pendidikan yang mengangkat taraf hidup rakyat India'],pengajaran:'Pemimpin yang bijak bukan sahaja memperjuangkan kemerdekaan, tetapi membina negara selepas merdeka dengan visi yang jelas.'},
+  {id:19,name:'Lord William Reid',negara:'🇬🇧 British',bab:'Bab 9',img:'https://upload.wikimedia.org/wikipedia/en/thumb/8/88/William_Reid_%28judge%29.jpg/440px-William_Reid_%28judge%29.jpg',emoji:'📋',tc:'t-b',tags:['Suruhanjaya Reid','Perlembagaan'],latar:'Hakim British yang mengetuai Suruhanjaya Reid (1956) untuk merangka Perlembagaan Persekutuan Tanah Melayu yang merdeka. Menerima lebih 130 memorandum daripada pelbagai pihak.',sumbangan:['Mengetuai Suruhanjaya Reid dalam merangka Perlembagaan Persekutuan Tanah Melayu 1957','Menerima dan mengkaji lebih 130 memorandum daripada pelbagai kumpulan masyarakat','Memastikan perlembagaan yang digubal mengambil kira kepentingan semua kaum','Menghasilkan dokumen asas yang menjadi tunjang sistem demokrasi Malaysia'],pengajaran:'Merangka perlembagaan yang adil memerlukan kebijaksanaan, ketelitian dan keberanian mendengar semua pihak.'},
+  {id:20,name:'Ishak Haji Muhammad (Pak Sako)',negara:'🇲🇾 Tanah Melayu',bab:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/ms/thumb/1/15/Ishak_Muhammad.jpg/440px-Ishak_Muhammad.jpg',emoji:'🖊️',tc:'t-v',tags:['Sastera','PKMM'],latar:'Sasterawan negara dan nasionalis Melayu yang menggunakan penulisan kreatif sebagai alat perjuangan. Menulis pelbagai novel, cerpen dan sajak yang membangkitkan semangat nasionalisme.',sumbangan:['Menulis karya sastera yang membangkitkan semangat nasionalisme Melayu','Menjadi ahli aktif PKMM dalam memperjuangkan kemerdekaan Tanah Melayu','Menggunakan humor dan satira untuk mengkritik penjajahan secara halus','Menyumbang kepada perkembangan sastera Melayu moden sebagai medium perjuangan'],pengajaran:'Seni dan sastera bukan sekadar hiburan — ia adalah senjata yang kuat untuk menyampaikan kebenaran.'},
+];
+
+// ══════════════════════════════════════════
+// DATA: BADGES
+// ══════════════════════════════════════════
+const BADGES=[
+  {name:'SEJARAWAN MUDA',desc:'Selesai Bab 1 dengan jayanya',earned:true,
+   svg:`<svg class="bdg-svg" viewBox="0 0 55 55"><defs><linearGradient id="b1g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f0c060"/><stop offset="100%" stop-color="#d4a843"/></linearGradient></defs><circle cx="27.5" cy="27.5" r="25.5" fill="#1e0f38" stroke="url(#b1g)" stroke-width="2"/><rect x="14" y="13" width="24" height="28" rx="3" fill="rgba(212,168,67,0.15)" stroke="#d4a843" stroke-width="1.2"/><rect x="11" y="13" width="4.5" height="28" rx="2.2" fill="#d4a843" opacity="0.65"/><rect x="38.5" y="13" width="4.5" height="28" rx="2.2" fill="#d4a843" opacity="0.65"/><line x1="19" y1="20" x2="34" y2="20" stroke="#d4a843" stroke-width="1.2" opacity="0.8"/><line x1="19" y1="25" x2="34" y2="25" stroke="#d4a843" stroke-width="1" opacity="0.6"/><line x1="19" y1="30" x2="28" y2="30" stroke="#d4a843" stroke-width="1" opacity="0.4"/><path d="M31 19 L40 10 L42 12 L37 23 L33 23 Z" fill="#f0c060" opacity="0.9"/><path d="M31 19 L33 23 L31 25 Z" fill="#f72585" opacity="0.7"/></svg>`},
+  {name:'NASIONALIS MUDA',desc:'Tamat Bab 2 Nasionalisme',earned:true,
+   svg:`<svg class="bdg-svg" viewBox="0 0 55 55"><defs><linearGradient id="b2g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#4cc9f0"/></linearGradient></defs><circle cx="27.5" cy="27.5" r="25.5" fill="#1e0f38" stroke="url(#b2g)" stroke-width="2"/><rect x="18" y="22" width="18" height="16" rx="4.5" fill="rgba(0,245,212,0.18)" stroke="#00f5d4" stroke-width="1.5"/><rect x="19" y="15" width="4.5" height="9" rx="2.2" fill="#00f5d4" opacity="0.8"/><rect x="25" y="13" width="4.5" height="11" rx="2.2" fill="#00f5d4" opacity="0.8"/><rect x="31" y="14" width="4.5" height="10" rx="2.2" fill="#00f5d4" opacity="0.8"/><path d="M16 26 C12 24 13 29 16 28" fill="none" stroke="#00f5d4" stroke-width="1.8"/><circle cx="40" cy="14" r="4.5" fill="none" stroke="#ffd60a" stroke-width="1.2"/><circle cx="40" cy="14" r="1.8" fill="#ffd60a" opacity="0.8"/></svg>`},
+  {name:'PEMIKIR KBAT',desc:'Jawab soalan KBAT pertama',earned:true,
+   svg:`<svg class="bdg-svg" viewBox="0 0 55 55"><defs><linearGradient id="b3g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f72585"/><stop offset="100%" stop-color="#7209b7"/></linearGradient></defs><circle cx="27.5" cy="27.5" r="25.5" fill="#1e0f38" stroke="url(#b3g)" stroke-width="2"/><polygon points="28.5,9 18.5,26 25.5,26 21.5,45 36.5,24 29.5,24" fill="url(#b3g)" opacity="0.9"/><circle cx="13" cy="17" r="2" fill="#ffd60a" opacity="0.7"/><circle cx="42" cy="39" r="1.5" fill="#00f5d4" opacity="0.6"/></svg>`},
+  {name:'API SEMANGAT',desc:'Belajar 7 hari berturut-turut',earned:true,
+   svg:`<svg class="bdg-svg" viewBox="0 0 55 55"><defs><linearGradient id="b4g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ff4500"/><stop offset="50%" stop-color="#ff8c00"/><stop offset="100%" stop-color="#ffd700"/></linearGradient></defs><circle cx="27.5" cy="27.5" r="25.5" fill="#1e0f38" stroke="url(#b4g)" stroke-width="2"/><path d="M27.5 9 C23 17 17 19.5 19 28 C15.5 24 16.5 17 19.5 14.5 C14.5 19 13 26.5 16 32.5 C17.5 36.5 22 40 27.5 40 C33 40 37 36 37 30.5 C37 25 33.5 20 32 16 C31 20 30 22.5 27.5 26 C26.5 22.5 30.5 15 27.5 9Z" fill="url(#b4g)" opacity="0.9"/><path d="M27.5 19 C26 23 24 25 26 29 C27 31 29 31 27.5 29 C30 27 31 23 27.5 19Z" fill="#fff8dc" opacity="0.55"/><circle cx="16.5" cy="46" r="2.2" fill="#ffd700"/><circle cx="21.5" cy="46" r="2.2" fill="#ffd700"/><circle cx="26.5" cy="46" r="2.2" fill="#ffd700"/><circle cx="31.5" cy="46" r="2.2" fill="#ffd700"/><circle cx="36.5" cy="46" r="2.2" fill="#ffd700"/><circle cx="41.5" cy="46" r="2.2" fill="#ffd700" opacity="0.35"/></svg>`},
+  {name:'MASTER KBAT',desc:'Jawab 100 soalan KBAT',earned:false,
+   svg:`<svg class="bdg-svg" viewBox="0 0 55 55"><circle cx="27.5" cy="27.5" r="25.5" fill="#0e0520" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/><path d="M27.5 12 C32 12 36.5 15 36.5 20 C38.5 20 40.5 22 40.5 25 C40.5 28 38.5 30 36.5 30 C36.5 34 32 38 27.5 38 C23 38 18.5 34 18.5 30 C16.5 30 14.5 28 14.5 25 C14.5 22 16.5 20 18.5 20 C18.5 15 23 12 27.5 12Z" fill="rgba(114,9,183,0.2)" stroke="rgba(114,9,183,0.4)" stroke-width="1.2"/><rect x="21.5" y="29" width="12" height="10" rx="2" fill="rgba(0,0,0,0.5)" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/><path d="M24 29 L24 25 C24 21.5 31 21.5 31 25 L31 29" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><circle cx="27.5" cy="33.5" r="2" fill="rgba(255,255,255,0.2)"/></svg>`},
+  {name:'SARJANA SEJARAH',desc:'Selesaikan semua 10 bab',earned:false,
+   svg:`<svg class="bdg-svg" viewBox="0 0 55 55"><circle cx="27.5" cy="27.5" r="25.5" fill="#0e0520" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/><polygon points="27.5,14 7.5,22 27.5,30 47.5,22" fill="rgba(212,168,67,0.18)" stroke="rgba(212,168,67,0.35)" stroke-width="1.2"/><rect x="22.5" y="30" width="10" height="2" fill="rgba(212,168,67,0.28)"/><path d="M17.5 24 L17.5 34 C17.5 38 27.5 42 27.5 42 C27.5 42 37.5 38 37.5 34 L37.5 24" fill="rgba(212,168,67,0.1)" stroke="rgba(212,168,67,0.25)" stroke-width="1"/><rect x="22" y="33" width="11" height="8" rx="2" fill="rgba(0,0,0,0.5)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><path d="M24 33 L24 30 C24 27.5 31 27.5 31 30 L31 33" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/></svg>`},
+  {name:'SEJARAH GENIUS',desc:'Skor 100% dalam semua kuiz',earned:false,
+   svg:`<svg class="bdg-svg" viewBox="0 0 55 55"><circle cx="27.5" cy="27.5" r="25.5" fill="#0e0520" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/><polygon points="27.5,12 39,22 35,38 20,38 16,22" fill="rgba(0,245,212,0.1)" stroke="rgba(0,245,212,0.3)" stroke-width="1.2"/><polygon points="27.5,12 35,22 27.5,20 20,22" fill="rgba(0,245,212,0.14)" stroke="rgba(0,245,212,0.2)" stroke-width="0.8"/><rect x="22" y="33" width="11" height="8" rx="2" fill="rgba(0,0,0,0.5)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><path d="M24 33 L24 30 C24 27 31 27 31 30 L31 33" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/></svg>`},
+  {name:'PENJELAJAH SEJARAH',desc:'Tamat semua Peta Penjelajah',earned:false,
+   svg:`<svg class="bdg-svg" viewBox="0 0 55 55"><circle cx="27.5" cy="27.5" r="25.5" fill="#0e0520" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/><circle cx="27.5" cy="25.5" r="12" fill="rgba(76,201,240,0.07)" stroke="rgba(76,201,240,0.28)" stroke-width="1.2"/><line x1="27.5" y1="14" x2="27.5" y2="37" stroke="rgba(76,201,240,0.22)" stroke-width="0.8"/><line x1="16" y1="25.5" x2="39" y2="25.5" stroke="rgba(76,201,240,0.22)" stroke-width="0.8"/><polygon points="27.5,14 25.5,22.5 27.5,21 29.5,22.5" fill="rgba(247,37,133,0.38)" stroke="rgba(247,37,133,0.28)" stroke-width="0.5"/><polygon points="27.5,37 25.5,28.5 27.5,30 29.5,28.5" fill="rgba(76,201,240,0.38)" stroke="rgba(76,201,240,0.28)" stroke-width="0.5"/><rect x="22" y="37" width="11" height="8" rx="2" fill="rgba(0,0,0,0.5)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><path d="M24 37 L24 34 C24 31 31 31 31 34 L31 37" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/></svg>`},
+];
+
+// ══════════════════════════════════════════
+// DATA: LEADERBOARD
+// ══════════════════════════════════════════
+const LB=[
+  {name:'Aishah Nur Izzati',lvl:'TAHAP 5 · SARJANA SEJARAH',xp:'1,840 XP',rank:1,col:'var(--gold)'},
+  {name:'Muhammad Haziq',lvl:'TAHAP 4 · PENGKAJI SEJARAH',xp:'1,520 XP',rank:2,col:'#c0c0c0'},
+  {name:'Siti Rahayu',lvl:'TAHAP 3 · PENJELAJAH SEJARAH',xp:'1,210 XP',rank:3,col:'#cd7f32'},
+  {name:'ANDA ← INI ANDA',lvl:'TAHAP 3 · PENJELAJAH SEJARAH',xp:'850 XP',rank:4,col:'var(--n1)',me:true},
+  {name:'Izzat Hakim',lvl:'TAHAP 2 · NOVIS SEJARAH',xp:'620 XP',rank:5,col:'var(--tx2)'},
+];
+
+// ══════════════════════════════════════════
+// DATA: SEARCH DB
+// ══════════════════════════════════════════
+const SEARCH_DB=[
+  {t:'Warisan Negara Bangsa',d:'4 ciri: Raja, Undang-undang, Wilayah Pengaruh, Rakyat',b:'Bab 1'},
+  {t:'Hukum Kanun Melaka',d:'44 fasal undang-undang bertulis Kesultanan Melayu Melaka',b:'Bab 1'},
+  {t:'Pembesar Empat Lipatan',d:'Bendahara, Penghulu Bendahari, Temenggung, Laksamana',b:'Bab 1'},
+  {t:'Bendahara Tun Perak',d:'Berkhidmat untuk 4 orang Sultan Melaka — pembesar paling berpengaruh',b:'Bab 1'},
+  {t:'Nasionalisme',d:'Perasaan cinta mendalam terhadap bangsa dan negara; gerakan bebas dari penjajahan',b:'Bab 2'},
+  {t:'Gandhi',d:'Satyagraha, non-cooperation, civil disobedience menentang British di India',b:'Bab 2'},
+  {t:'Sun Yat-sen',d:'Bapa China Moden — Tiga Prinsip Rakyat, Revolusi 1911',b:'Bab 2'},
+  {t:'Jose Rizal',d:'Pahlawan Filipina — Noli Me Tangere, Liga Filipina 1892',b:'Bab 2'},
+  {t:'Soekarno',d:'Bapa kemerdekaan Indonesia — PNI, merdeka 17 Ogos 1945',b:'Bab 2'},
+  {t:'KMM',d:'Kesatuan Melayu Muda (1938) — ditubuhkan Ibrahim Yaakob',b:'Bab 2'},
+  {t:'KMS',d:'Kesatuan Melayu Singapura (1926) — organisasi Melayu pertama',b:'Bab 2'},
+  {t:'Pendudukan Jepun',d:'8 Dis 1941 — Kota Bharu; 15 Feb 1942 — Singapura jatuh',b:'Bab 3'},
+  {t:'Kempen 3A',d:'Nippon Cahaya Asia, Nippon Pelindung Asia, Nippon Pemimpin Asia',b:'Bab 3'},
+  {t:'Malayan Union',d:'1946 — menghapuskan kuasa Raja Melayu; ditentang orang Melayu',b:'Bab 4'},
+  {t:"Dato' Onn Jaafar",d:'Pengasas UMNO — 11 Mei 1946',b:'Bab 4'},
+  {t:'UMNO',d:'Ditubuhkan 11 Mei 1946 — menentang Malayan Union',b:'Bab 4'},
+  {t:'PTM 1948',d:'9 negeri + 2 Penempatan Selat; Singapura tidak termasuk',b:'Bab 5'},
+  {t:'Darurat',d:'16 Jun 1948 — PKM; tamat 31 Julai 1960',b:'Bab 6'},
+  {t:'Rancangan Briggs',d:'1950 — pindahkan rakyat ke Kampung Baru untuk mengasingkan PKM',b:'Bab 6'},
+  {t:'General Templer',d:'Strategi hati dan minda — gabungan tentera dan pembangunan',b:'Bab 6'},
+  {t:'Parti Perikatan',d:'UMNO + MCA + MIC — kerjasama antara kaum',b:'Bab 7'},
+  {t:'JHK',d:'Jawatankuasa Hubungan Kaum 1949 — perpaduan antara kaum',b:'Bab 7'},
+  {t:'Tunku Abdul Rahman',d:'"Bapa Malaysia" — pimpin kemerdekaan 1957',b:'Bab 7-8'},
+  {t:'PRU 1955',d:'Perikatan menang 51/52 kerusi — Tunku jadi Ketua Menteri',b:'Bab 8'},
+  {t:'Suruhanjaya Reid',d:'Lord William Reid — merangka Perlembagaan Persekutuan 1957',b:'Bab 9'},
+  {t:'Kontrak Sosial',d:'Kerakyatan untuk bukan Melayu ↔ Hak Istimewa Melayu',b:'Bab 9'},
+  {t:'Pemasyhuran Kemerdekaan',d:'31 Ogos 1957 — Stadium Merdeka — "Merdeka!" 7 kali',b:'Bab 10'},
+  {t:'Malaysia',d:'Dibentuk 16 September 1963 — Sabah, Sarawak dan Singapura',b:'Bab 10'},
+  {t:'Jalur Gemilang',d:'Bendera Malaysia dikibarkan pertama kali pada 31 Ogos 1957',b:'Bab 10'},
+];
+
+// ══════════════════════════════════════════
+// DATA: AI KNOWLEDGE BASE
+// ══════════════════════════════════════════
+const AI_KB=[
+  {k:['negara bangsa','ciri negara','kesultanan melaka','melaka'],r:'Negara bangsa Kesultanan Melayu Melaka mempunyai 6 ciri: Kerajaan, Rakyat, Kedaulatan, Wilayah Pengaruh, Undang-undang dan Lambang Kebesaran. Sistem pentadbiran: Pembesar Empat Lipatan — Bendahara, Penghulu Bendahari, Temenggung dan Laksamana.'},
+  {k:['gandhi','india','satyagraha'],r:'Gandhi ialah pemimpin India yang memperjuangkan kemerdekaan melalui satyagraha, non-cooperation dan civil disobedience — tanpa kekerasan. Beliau menyatukan rakyat India dan menjadi inspirasi nasionalis seluruh dunia termasuk Tanah Melayu.'},
+  {k:['sun yat','china','tiga prinsip','revolusi'],r:'Sun Yat-sen ialah bapa nasionalisme China. Mengemukakan Tiga Prinsip Rakyat: Nasionalisme, Demokrasi dan Kebajikan Sosial. Memimpin Revolusi 1911 yang menumbangkan Dinasti Manchu dan menubuhkan Republik China.'},
+  {k:['jose rizal','filipina','noli me'],r:'Jose Rizal ialah pahlawan nasional Filipina. Menulis "Noli Me Tangere" (1887) dan "El Filibusterismo" (1891) untuk membangkitkan rakyat. Ditangkap dan dihukum bunuh Sepanyol pada 30 Disember 1896.'},
+  {k:['jepun','pendudukan','kota bharu','singapura','pearl harbor'],r:'Jepun mendarat di Pantai Kota Bharu, Kelantan pada 8 Disember 1941. Singapura jatuh 15 Februari 1942 — "kekalahan terbesar British". Jepun menyerah 15 Ogos 1945 selepas bom atom Hiroshima dan Nagasaki.'},
+  {k:['malayan union','bantahan','dato onn','umno'],r:'Malayan Union (1946) menghapuskan kuasa Raja-Raja Melayu dan memberi kewarganegaraan mudah kepada semua kaum. Dato\' Onn Jaafar menubuhkan UMNO pada 11 Mei 1946 untuk menentangnya secara bersatu. Malayan Union dimansuhkan 1948.'},
+  {k:['ptm','persekutuan tanah melayu','1948'],r:'PTM 1948 menggantikan Malayan Union. Melibatkan 9 negeri Melayu + 2 Penempatan Selat (Pulau Pinang dan Melaka). Singapura tidak termasuk. PTM memulihkan kuasa Raja-Raja Melayu dan mengiktiraf keistimewaan Melayu.'},
+  {k:['komunis','darurat','pkm','briggs','kampung baru','templer'],r:'Darurat diisytiharkan 16 Jun 1948 ekoran serangan PKM. Rancangan Briggs (1950) memindahkan rakyat ke Kampung Baru. General Templer menggunakan strategi "hati dan minda". Darurat tamat 31 Julai 1960.'},
+  {k:['perikatan','umno mca mic','tunku','pru','pilihan raya','ketua menteri'],r:'Parti Perikatan (UMNO-MCA-MIC) menang 51/52 kerusi dalam PRU 1955. Tunku Abdul Rahman dilantik Ketua Menteri pertama PTM. Beliau kemudian memimpin rundingan kemerdekaan di London pada tahun 1956.'},
+  {k:['perlembagaan','reid','kontrak sosial','agama','bahasa kebangsaan'],r:'Suruhanjaya Reid (Lord William Reid) merangka Perlembagaan Persekutuan 1957. Kontrak Sosial: bukan Melayu diberi kerakyatan ↔ Hak Istimewa Melayu, Islam sebagai agama rasmi, Bahasa Melayu sebagai bahasa kebangsaan.'},
+  {k:['merdeka','kemerdekaan','31 ogos','stadium merdeka','jalur gemilang'],r:'Kemerdekaan Tanah Melayu diisytiharkan 31 Ogos 1957 di Stadium Merdeka, Kuala Lumpur. Tunku Abdul Rahman melaungkan "Merdeka!" sebanyak 7 kali. Malaysia dibentuk 16 September 1963.'},
+  {k:['nasionalisme','apa itu','definisi'],r:'Nasionalisme ialah perasaan cinta mendalam terhadap bangsa dan negara — gerakan untuk bebas daripada penjajahan. Bermula di Eropah melalui Revolusi Perancis 1789 dan merebak ke seluruh Asia pada abad ke-20.'},
+  {k:['soekarno','indonesia','pni','pancasila'],r:'Soekarno ialah Presiden pertama Indonesia. Menubuhkan PNI (1927), mengisytiharkan kemerdekaan Indonesia 17 Ogos 1945 bersama Hatta. Mengemukakan Pancasila sebagai falsafah negara Indonesia.'},
+  {k:['ibrahim yaakob','kmm','kesatuan melayu muda'],r:'Ibrahim Yaakob menubuhkan KMM (Kesatuan Melayu Muda) pada Oktober 1938 — organisasi nasionalis Melayu yang pertama menentang British secara langsung. Beliau memperjuangkan konsep "Indonesia Raya".'},
+];
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let curBab=0,curCards=[],curIdx=0,flipped=false;
+let ks={bab:0,set:'A',qi:0,score:0,ans:false,done:false};
+let chatOpen=false,tokohFilter='semua',xp=850;
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+const PAGES=['home','bab','nota','tokoh','fc','kuiz','gamif','vid','guru','cari'];
+function go(p){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.bn').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  const i=PAGES.indexOf(p);
+  if(i>=0){const nt=document.querySelectorAll('.nt');if(nt[i])nt[i].classList.add('on');}
+  const bm=['home','bab','tokoh','fc','kuiz','gamif'];
+  const bi=bm.indexOf(p);
+  if(bi>=0){const bn=document.querySelectorAll('.bn');if(bn[bi])bn[bi].classList.add('on');}
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='bab')renderBab();
+  if(p==='nota')renderNota();
+  if(p==='tokoh')renderTokoh();
+  if(p==='fc')renderFc();
+  if(p==='kuiz')renderKuiz();
+  if(p==='gamif')renderGamif();
+  if(p==='vid')renderVid();
+  if(p==='guru')renderGuru();
+}
+
+// ══════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════
+function initHome(){
+  const cl=['t-b','t-p','t-g','t-v'];
+  document.getElementById('homeGrid').innerHTML=CHAPS.map(c=>`
+    <div class="ccard" onclick="curBab=${c.id-1};go('nota')">
+      <div class="cnum">BAB ${c.id}</div>
+      <div class="ctitle">${c.title}</div>
+      <div class="tags">${c.tags.slice(0,2).map((t,i)=>`<span class="tag ${cl[i%4]}">${t}</span>`).join('')}</div>
+      <div style="font-family:var(--fm);font-size:0.58rem;color:var(--tx2);margin-top:0.45rem">${c.cards.length} kad · ${c.kuiz.A.length+c.kuiz.B.length+c.kuiz.C.length} soalan</div>
+    </div>`).join('');
+  document.getElementById('homeTokoh').innerHTML=TOKOH.slice(0,4).map(t=>buildTC(t)).join('');
+}
+
+// ══════════════════════════════════════════
+// BAB
+// ══════════════════════════════════════════
+function renderBab(){
+  const cl=['t-b','t-p','t-g','t-v'];
+  document.getElementById('babGrid').innerHTML=CHAPS.map((c,i)=>`
+    <div class="ccard" onclick="curBab=${i};go('nota')">
+      <div class="cnum">BAB ${c.id}</div>
+      <div class="ctitle">${c.title}</div>
+      <div class="tags">${c.tags.map((t,j)=>`<span class="tag ${cl[j%4]}">${t}</span>`).join('')}</div>
+      <div style="font-family:var(--fm);font-size:0.58rem;color:var(--tx2);margin-top:0.45rem">${c.nota.length} nota · ${c.cards.length} kad · ${c.kuiz.A.length+c.kuiz.B.length+c.kuiz.C.length} soalan</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// NOTA
+// ══════════════════════════════════════════
+function renderNota(){
+  document.getElementById('notaTabs').innerHTML=CHAPS.map((c,i)=>
+    `<button class="btn-s${i===curBab?' on':''}" onclick="curBab=${i};swNota(${i})">${c.id}. ${c.title.split(' ').slice(0,2).join(' ')}</button>`).join('');
+  renderNotaBody();
+}
+function swNota(i){
+  curBab=i;
+  document.querySelectorAll('#notaTabs .btn-s').forEach((t,j)=>t.classList.toggle('on',j===i));
+  renderNotaBody();
+}
+function renderNotaBody(){
+  const c=CHAPS[curBab];
+  const cl=['t-b','t-p','t-g','t-v'];
+  let h=`<div class="npanel"><h3>📖 BAB ${c.id}: ${c.title.toUpperCase()}</h3>
+    <div class="tags" style="margin-bottom:0.7rem">${c.tags.map((t,i)=>`<span class="tag ${cl[i%4]}">${t}</span>`).join('')}</div>
+    <div style="font-family:var(--ff);font-size:0.54rem;color:var(--gold);font-weight:700;margin-bottom:0.42rem;letter-spacing:0.08em">⭐ POIN PENTING</div>`;
+  c.nota.forEach(n=>{h+=`<div class="ni"><div class="nd"></div><div class="nt2">${n}</div></div>`;});
+  h+=`</div>`;
+
+  h+=`<div class="npanel" style="margin-top:0"><h3>⏱️ GARIS MASA SEJARAH</h3>`;
+  c.tl.forEach(t=>{
+    h+=`<div style="display:flex;gap:0.58rem;margin-bottom:0.42rem;align-items:flex-start">
+      <div style="font-family:var(--ff);font-size:0.56rem;font-weight:700;color:var(--gold);white-space:nowrap;background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.18);padding:0.12rem 0.38rem;border-radius:3px;min-width:70px;text-align:center">${t.y}</div>
+      <div style="font-family:var(--fb);font-size:0.8rem;color:var(--tx2)">${t.t}</div>
+    </div>`;
+  });
+  h+=`</div>`;
+
+  // Tokoh dalam bab ini
+  const babTokoh=TOKOH.filter(t=>t.bab===`Bab ${c.id}`);
+  if(babTokoh.length>0){
+    h+=`<div class="npanel" style="margin-top:0"><h3>👤 TOKOH DALAM BAB ${c.id}</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:0.6rem">`;
+    babTokoh.forEach(t=>{
+      h+=`<div onclick="go('tokoh');setTimeout(()=>openModal(${t.id}),350)" style="cursor:pointer;background:rgba(38,21,69,0.5);border:1px solid rgba(212,168,67,0.15);border-radius:8px;overflow:hidden;transition:all .2s" onmouseover="this.style.borderColor='rgba(212,168,67,0.4)'" onmouseout="this.style.borderColor='rgba(212,168,67,0.15)'">
+        <div style="height:75px;background:linear-gradient(135deg,rgba(38,21,69,0.95),rgba(19,8,40,0.95));display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative">
+          ${t.emoji}
+          <div style="position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,rgba(14,5,32,0.9),transparent)"></div>
+        </div>
+        <div style="padding:0.5rem 0.6rem">
+          <div style="font-family:var(--ff);font-size:0.58rem;font-weight:700;color:var(--gold);line-height:1.3;margin-bottom:0.15rem">${t.name}</div>
+          <div style="font-family:var(--fb);font-size:0.64rem;color:var(--tx2)">${t.latar.substring(0,60)}...</div>
+        </div>
+      </div>`;
+    });
+    h+=`</div></div>`;
+  }
+
+  h+=`<div class="npanel" style="margin-top:0"><h3>🃏 KAD IMBAS BAB ${c.id}</h3>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+      <button class="btn-p" style="font-size:0.6rem;padding:0.32rem 0.8rem" onclick="curBab=${curBab};loadCards('all');go('fc')">▶ KAD IMBAS</button>
+      <button class="btn-s" onclick="ks.bab=${curBab};ks.set='A';ks.qi=0;ks.score=0;ks.ans=false;ks.done=false;go('kuiz')">🎯 KUIZ BAB INI</button>
+    </div>
+  </div>`;
+  document.getElementById('notaBody').innerHTML=h;
+}
+
+// ══════════════════════════════════════════
+// TOKOH
+// ══════════════════════════════════════════
+function buildTC(t){
+  return `<div class="tcard" onclick="openModal(${t.id})">
+    <div class="img-frame">
+      <div class="img-fallback" id="fb-${t.id}" style="font-size:3.8rem">${t.emoji}</div>
+      <img class="tokoh-img" src="${t.img}" alt="${t.name}"
+        onload="document.getElementById('fb-${t.id}').style.display='none';this.style.display='block'"
+        onerror="this.style.display='none';document.getElementById('fb-${t.id}').style.display='flex'">
+      <div class="bab-tag">${t.bab}</div>
+    </div>
+    <div class="tinfo">
+      <div class="tname">${t.name}</div>
+      <div class="tnegara">${t.negara}</div>
+      <div class="tdesc">${t.latar}</div>
+      <div class="tags" style="margin-top:0.35rem">${t.tags.map(tg=>`<span class="tag ${t.tc}">${tg}</span>`).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function renderTokoh(){
+  const babs=[...new Set(TOKOH.map(t=>t.bab))].sort();
+  document.getElementById('tokohFilter').innerHTML=
+    `<button class="btn-s${tokohFilter==='semua'?' on':''}" onclick="setTF('semua')">📌 SEMUA (${TOKOH.length})</button>`+
+    babs.map(b=>`<button class="btn-s${tokohFilter===b?' on':''}" onclick="setTF('${b}')">${b.toUpperCase()}</button>`).join('');
+  renderTG();
+}
+
+function setTF(f){
+  tokohFilter=f;
+  document.querySelectorAll('#tokohFilter .btn-s').forEach((b,i)=>{
+    const isS=f==='semua'&&i===0;
+    const isB=f!=='semua'&&b.textContent.trim()===f.toUpperCase();
+    b.classList.toggle('on',isS||isB);
+  });
+  renderTG();
+}
+
+function renderTG(){
+  const list=tokohFilter==='semua'?TOKOH:TOKOH.filter(t=>t.bab===tokohFilter);
+  document.getElementById('tokohGrid').innerHTML=list.map(t=>buildTC(t)).join('');
+}
+
+function openModal(id){
+  const t=TOKOH.find(x=>x.id===id);
+  if(!t) return;
+  document.getElementById('mboxContent').innerHTML=`
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div class="mimg-wrap">
+      <div class="mfallback" id="mfb-${t.id}">${t.emoji}</div>
+      <img class="mimg" src="${t.img}" alt="${t.name}"
+        onload="document.getElementById('mfb-${t.id}').style.display='none';this.style.display='block'"
+        onerror="this.style.display='none';document.getElementById('mfb-${t.id}').style.display='flex'">
+    </div>
+    <div class="mbody">
+      <div class="mname">${t.name}</div>
+      <div class="mnegara">${t.negara} <span style="color:var(--gold)">· ${t.bab}</span></div>
+      <div class="msl l1">📖 LATAR BELAKANG</div>
+      <div class="msc c1">${t.latar}</div>
+      <div class="msl l2">⭐ SUMBANGAN UTAMA</div>
+      <div class="msc c2">${t.sumbangan.map(s=>`<div class="si"><div class="sd"></div><div>${s}</div></div>`).join('')}</div>
+      <div class="msl l3">💡 PENGAJARAN DAN TELADAN</div>
+      <div class="msc c3">${t.pengajaran}</div>
+    </div>`;
+  document.getElementById('tokohModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e){
+  if(!e||e.target===document.getElementById('tokohModal')){
+    document.getElementById('tokohModal').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+// ══════════════════════════════════════════
+// FLASHCARD
+// ══════════════════════════════════════════
+function renderFc(){
+  document.getElementById('fcTabs').innerHTML=CHAPS.map((c,i)=>
+    `<button class="btn-s${i===curBab?' on':''}" onclick="swFcBab(${i})">Bab ${c.id}</button>`).join('');
+  document.getElementById('fcTypes').innerHTML=`
+    <button class="btn-s on" onclick="loadCards('all')">📌 SEMUA</button>
+    <button class="btn-s" onclick="loadCards('fakta')">📘 FAKTA</button>
+    <button class="btn-s" onclick="loadCards('tokoh')">👤 TOKOH</button>
+    <button class="btn-s" onclick="loadCards('kbat')">🧠 KBAT</button>`;
+  loadCards('all');
+}
+
+function swFcBab(i){
+  curBab=i;
+  document.querySelectorAll('#fcTabs .btn-s').forEach((t,j)=>t.classList.toggle('on',j===i));
+  loadCards('all');
+}
+
+function loadCards(type='all'){
+  const all=CHAPS[curBab].cards;
+  curCards=type==='all'?all:all.filter(c=>c.t===type);
+  if(!curCards.length) curCards=all;
+  document.querySelectorAll('#fcTypes .btn-s').forEach((b,i)=>{
+    const types=['all','fakta','tokoh','kbat'];
+    b.classList.toggle('on',types[i]===type);
+  });
+  curIdx=0;flipped=false;updateCard();
+}
+
+function updateCard(){
+  if(!curCards.length){document.getElementById('fprog').textContent='0/0';return;}
+  const c=curCards[curIdx];
+  document.getElementById('fci').classList.remove('flipped');flipped=false;
+  document.getElementById('fq').textContent=c.q;
+  document.getElementById('fa').textContent=c.a;
+  const map={fakta:'📘 FAKTA',tokoh:'👤 TOKOH',kbat:'🧠 KBAT'};
+  document.getElementById('ftype').textContent=map[c.t]||'📘 FAKTA';
+  document.getElementById('fprog').textContent=`${curIdx+1} / ${curCards.length}`;
+}
+
+function flipCard(){
+  flipped=!flipped;
+  document.getElementById('fci').classList.toggle('flipped',flipped);
+  if(flipped) addXP(3);
+}
+
+function nextCard(){curIdx=(curIdx+1)%curCards.length;updateCard();}
+function prevCard(){curIdx=(curIdx-1+curCards.length)%curCards.length;updateCard();}
+function shuffleCards(){curCards=[...curCards].sort(()=>Math.random()-.5);curIdx=0;updateCard();}
+
+// ══════════════════════════════════════════
+// KUIZ
+// ══════════════════════════════════════════
+function renderKuiz(){
+  document.getElementById('kuizTabs').innerHTML=CHAPS.map((c,i)=>
+    `<button class="btn-s${i===ks.bab?' on':''}" onclick="swKBab(${i})">Bab ${c.id}</button>`).join('');
+  document.getElementById('kuizSets').innerHTML=`
+    <button class="btn-s${ks.set==='A'?' on':''}" onclick="swKSet('A')">Set A — TP1&2</button>
+    <button class="btn-s${ks.set==='B'?' on':''}" onclick="swKSet('B')">Set B — TP3&4</button>
+    <button class="btn-s${ks.set==='C'?' on':''}" onclick="swKSet('C')">Set C — TP5&6</button>`;
+  renderKQ();
+}
+
+function swKBab(i){
+  ks={bab:i,set:ks.set,qi:0,score:0,ans:false,done:false};
+  document.querySelectorAll('#kuizTabs .btn-s').forEach((t,j)=>t.classList.toggle('on',j===i));
+  renderKQ();
+}
+
+function swKSet(s){
+  ks={...ks,set:s,qi:0,score:0,ans:false,done:false};
+  document.querySelectorAll('#kuizSets .btn-s').forEach((t,i)=>t.classList.toggle('on',['A','B','C'][i]===s));
+  renderKQ();
+}
+
+function renderKQ(){
+  const qs=CHAPS[ks.bab].kuiz[ks.set];
+  if(!qs||!qs.length){document.getElementById('kuizBody').innerHTML='<div class="tip">Tiada soalan untuk set ini buat masa ini.</div>';return;}
+  if(ks.done||ks.qi>=qs.length){
+    const pct=Math.round(ks.score/qs.length*100);
+    document.getElementById('kuizBody').innerHTML=`
+      <div style="background:linear-gradient(135deg,rgba(38,21,69,0.82),var(--dk3));border:1px solid rgba(212,168,67,0.22);border-radius:8px;padding:1.75rem;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:0.5rem">${pct>=80?'🏆':pct>=60?'⭐':'📚'}</div>
+        <div style="font-family:var(--ff);font-size:1.9rem;font-weight:700;color:var(--gold)">${ks.score}/${qs.length}</div>
+        <div style="font-family:var(--fb);color:var(--tx2);font-size:0.82rem;margin:0.4rem 0">${pct}% Betul</div>
+        <div style="font-family:var(--fb);color:var(--n4);font-size:0.82rem;margin-bottom:1rem">${pct>=80?'Cemerlang! Anda menguasai bab ini!':pct>=60?'Bagus! Teruskan usaha!':'Teruskan belajar dan cuba lagi!'}</div>
+        <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn-p" onclick="ks={...ks,qi:0,score:0,ans:false,done:false};renderKQ()">🔄 CUBA LAGI</button>
+          <button class="btn-s" onclick="go('home')">🏠 KE UTAMA</button>
+        </div>
+      </div>`;
+    addXP(ks.score*15);
+    return;
+  }
+  const q=qs[ks.qi];const pct=ks.qi/qs.length*100;
+  document.getElementById('kuizBody').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+      <span style="font-family:var(--fm);font-size:0.65rem;color:var(--tx2)">SOALAN ${ks.qi+1}/${qs.length} · SET ${ks.set}</span>
+      <span style="font-family:var(--ff);font-size:0.62rem;color:var(--gold);font-weight:700">SKOR: ${ks.score}</span>
+    </div>
+    <div style="background:rgba(0,0,0,0.4);height:3px;border-radius:2px;margin-bottom:0.75rem;overflow:hidden">
+      <div style="height:100%;background:linear-gradient(90deg,var(--gold),var(--n2));width:${pct}%;transition:width .3s"></div>
+    </div>
+    <div class="qbody">
+      <div style="font-family:var(--fb);font-weight:700;font-size:0.9rem;margin-bottom:0.75rem;color:var(--tx)">${q.q}</div>
+      <div>${q.o.map((o,i)=>`<button class="qo" onclick="ansK(${i})" id="qo${i}">${o}</button>`).join('')}</div>
+      <div id="qfb"></div>
+    </div>`;
+}
+
+function ansK(i){
+  if(ks.ans)return;ks.ans=true;
+  const qs=CHAPS[ks.bab].kuiz[ks.set];const q=qs[ks.qi];const ok=i===q.a;
+  if(ok)ks.score++;
+  document.querySelectorAll('.qo').forEach((el,j)=>{
+    el.disabled=true;
+    if(j===q.a)el.classList.add('ok');
+    if(j===i&&!ok)el.classList.add('no');
+  });
+  document.getElementById('qfb').innerHTML=`
+    <div style="padding:0.58rem;border-radius:4px;font-family:var(--fb);font-size:0.8rem;font-weight:700;margin-top:0.58rem;text-align:center;background:${ok?'rgba(0,200,100,0.13)':'rgba(247,37,133,0.08)'};border:1px solid ${ok?'rgba(0,200,100,0.28)':'rgba(247,37,133,0.22)'};color:${ok?'#00c864':'var(--n2)'}">
+      ${ok?'✅ Betul! Tahniah!':'❌ Salah. Jawapan betul: '+q.o[q.a]}
+    </div>
+    <button class="btn-p" style="margin-top:0.55rem;width:100%;font-size:0.62rem;padding:0.4rem" onclick="nextKQ()">
+      ${ks.qi+1<qs.length?'SOALAN SETERUSNYA ▶':'LIHAT KEPUTUSAN 🏆'}
+    </button>`;
+}
+
+function nextKQ(){ks.qi++;ks.ans=false;if(ks.qi>=CHAPS[ks.bab].kuiz[ks.set].length)ks.done=true;renderKQ();}
+
+// ══════════════════════════════════════════
+// GAMIFIKASI
+// ══════════════════════════════════════════
+function renderGamif(){
+  document.getElementById('badgeGrid').innerHTML=BADGES.map(b=>`
+    <div class="bdgcard ${b.earned?'earned':'locked'}">
+      ${b.svg}
+      <div class="bdg-name">${b.name}</div>
+      <div class="bdg-desc">${b.desc}</div>
+      <div class="bdg-status">${b.earned?'✓ DIPEROLEH':'🔒 BELUM DICAPAI'}</div>
+    </div>`).join('');
+
+  document.getElementById('lbList').innerHTML=LB.map(l=>`
+    <div class="lb-item${l.me?' me':''}">
+      <div style="font-family:var(--ff);font-size:0.7rem;font-weight:700;width:26px;text-align:center;color:${l.col}">#${l.rank}</div>
+      <svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0">
+        <circle cx="17" cy="17" r="15" fill="#1e0f38" stroke="${l.col}" stroke-width="1.5"/>
+        <circle cx="17" cy="13" r="6.5" fill="#f5d0a0" opacity="0.9"/>
+        <ellipse cx="17" cy="27" rx="8.5" ry="5.5" fill="${l.col}" opacity="0.5"/>
+        <path d="M11 12 Q11.5 7 17 7 Q22.5 7 23 12 Q21 9 17 9 Q13 9 11 12Z" fill="#2c1a0a"/>
+        ${l.me?'<path d="M11 5 L12.5 1.5 L14.5 4 L17 0 L19.5 4 L21.5 1.5 L23 5 Z" fill="#d4a843" stroke="#b8860b" stroke-width="0.5"/>':''}
+      </svg>
+      <div style="flex:1">
+        <div style="font-family:var(--fb);font-weight:700;font-size:0.85rem;color:${l.me?'var(--n1)':'var(--tx)'}">${l.name}</div>
+        <div style="font-family:var(--fm);font-size:0.58rem;color:var(--tx2);letter-spacing:0.04em">${l.lvl}</div>
+      </div>
+      <div style="font-family:var(--ff);font-size:0.7rem;font-weight:700;color:${l.col}">${l.xp}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// VIDEO
+// ══════════════════════════════════════════
+function renderVid(){
+  const VIDS=[
+    {t:'Warisan Negara Bangsa',s:'Bab 1 · 12 min',i:'🏛️',u:'https://www.youtube.com/results?search_query=warisan+negara+bangsa+sejarah+tingkatan+4'},
+    {t:'Kebangkitan Nasionalisme Asia',s:'Bab 2 · 15 min',i:'✊',u:'https://www.youtube.com/results?search_query=nasionalisme+sejarah+tingkatan+4'},
+    {t:'Pendudukan Jepun',s:'Bab 3 · 18 min',i:'⚔️',u:'https://www.youtube.com/results?search_query=pendudukan+jepun+tanah+melayu'},
+    {t:'Malayan Union dan UMNO',s:'Bab 4 · 14 min',i:'🚫',u:'https://www.youtube.com/results?search_query=malayan+union+sejarah+malaysia'},
+    {t:'PTM 1948',s:'Bab 5 · 10 min',i:'📜',u:'https://www.youtube.com/results?search_query=persekutuan+tanah+melayu+1948'},
+    {t:'Darurat dan Komunis',s:'Bab 6 · 16 min',i:'🔴',u:'https://www.youtube.com/results?search_query=darurat+komunis+malaysia+sejarah'},
+    {t:'PRU 1955 dan Tunku',s:'Bab 8 · 12 min',i:'🗳️',u:'https://www.youtube.com/results?search_query=pilihan+raya+1955+sejarah+malaysia'},
+    {t:'Perlembagaan dan Kemerdekaan',s:'Bab 9-10 · 20 min',i:'🎉',u:'https://www.youtube.com/results?search_query=kemerdekaan+1957+stadium+merdeka'},
+  ];
+  document.getElementById('vidGrid').innerHTML=VIDS.map(v=>`
+    <div onclick="window.open('${v.u}','_blank')" style="background:rgba(26,15,56,0.8);border:1px solid var(--bd);border-radius:8px;overflow:hidden;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='rgba(212,168,67,0.4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--bd)';this.style.transform=''">
+      <div style="width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,rgba(38,21,69,0.9),rgba(19,8,40,0.9));display:flex;align-items:center;justify-content:center;position:relative;font-size:2.2rem">
+        ${v.i}
+        <div style="position:absolute;bottom:6px;right:6px;width:26px;height:26px;border-radius:3px;background:rgba(212,168,67,0.15);border:1px solid rgba(212,168,67,0.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:0.7rem">▶</div>
+      </div>
+      <div style="padding:0.62rem">
+        <div style="font-family:var(--fb);font-weight:700;font-size:0.8rem;margin-bottom:0.2rem;color:var(--tx)">${v.t}</div>
+        <div style="font-family:var(--fm);font-size:0.63rem;color:var(--tx2)">${v.s} · YouTube 🔗</div>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// GURU
+// ══════════════════════════════════════════
+function renderGuru(){
+  const G=[
+    {i:'📋',t:'Cadangan Aktiviti PdP',d:'Idea PAK21, Gallery Walk dan pembelajaran koperatif untuk setiap bab Sejarah T4.'},
+    {i:'🗺️',t:'Bahan Bantu Mengajar',d:'Peta minda, infografik, garis masa dan kad imbas sedia pakai untuk kelas.'},
+    {i:'📊',t:'Kuiz Kelas Interaktif',d:'Set A/B/C (TP1-6) untuk penilaian formatif harian dan semak kefahaman murid.'},
+    {i:'🎭',t:'Simulasi dan Main Peranan',d:'Berperanan sebagai tokoh sejarah dan aktiviti perbahasan sejarah yang menarik.'},
+    {i:'🏆',t:'Aktiviti KBAT',d:'Soalan analisis, sintesis dan penilaian untuk merangsang pemikiran aras tinggi murid.'},
+    {i:'🖨️',t:'Lembaran Kerja',d:'Worksheet mengikut bab dan tahap penguasaan (TP1-6) untuk penilaian sumatif.'},
+    {i:'👤',t:'Galeri Tokoh',d:'Gambar dan maklumat 20 tokoh sejarah untuk aktiviti gallery walk dan perbincangan kelas.'},
+    {i:'📈',t:'Analitik Pembelajaran',d:'Pantau kemajuan murid mengikut bab, tahap kuiz dan kadar ketepatan jawapan.'},
+  ];
+  document.getElementById('guruGrid').innerHTML=G.map(g=>`
+    <div style="background:rgba(26,15,56,0.8);border:1px solid var(--bd);border-radius:8px;padding:0.875rem;transition:all .2s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))" onmouseover="this.style.borderColor='rgba(212,168,67,0.35)'" onmouseout="this.style.borderColor='var(--bd)'">
+      <div style="font-size:1.6rem;margin-bottom:0.5rem">${g.i}</div>
+      <div style="font-family:var(--fb);font-weight:700;font-size:0.85rem;margin-bottom:0.28rem;color:var(--tx)">${g.t}</div>
+      <div style="font-family:var(--fb);font-size:0.72rem;color:var(--tx2);line-height:1.45">${g.d}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// CARIAN
+// ══════════════════════════════════════════
+function doSearch(v){
+  const r=document.getElementById('sres');
+  if(!v.trim()){r.innerHTML='<div class="tip">Masukkan kata kunci untuk mencari dalam semua kandungan.</div>';return;}
+  const lv=v.toLowerCase();
+  const hits=SEARCH_DB.filter(d=>
+    d.t.toLowerCase().includes(lv)||d.d.toLowerCase().includes(lv)||d.b.toLowerCase().includes(lv)
+  );
+  if(!hits.length){r.innerHTML=`<div class="tip">Tiada hasil untuk "<strong style="color:var(--gold)">${v}</strong>". Cuba kata kunci lain.</div>`;return;}
+  r.innerHTML=`<div style="font-family:var(--fm);font-size:0.65rem;color:var(--tx2);margin-bottom:0.5rem;letter-spacing:0.05em">${hits.length} HASIL DITEMUI</div>`+
+    hits.map(h=>`
+    <div style="background:rgba(26,15,56,0.75);border:1px solid var(--bd);border-radius:5px;padding:0.6rem 0.8rem;margin-bottom:0.38rem;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--gold)';this.style.background='rgba(212,168,67,0.05)'" onmouseout="this.style.borderColor='var(--bd)';this.style.background='rgba(26,15,56,0.75)'">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.2rem">
+        <strong style="font-family:var(--fb);font-size:0.87rem;color:var(--gold)">${h.t}</strong>
+        <span class="tag t-b" style="font-size:0.56rem">${h.b}</span>
+      </div>
+      <div style="font-family:var(--fb);font-size:0.75rem;color:var(--tx2)">${h.d}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// AI CHATBOX
+// ══════════════════════════════════════════
+function getAIReply(msg){
+  const lm=msg.toLowerCase();
+  for(const kb of AI_KB){
+    if(kb.k.some(k=>lm.includes(k))) return kb.r;
+  }
+  const hit=SEARCH_DB.find(d=>
+    lm.includes(d.t.toLowerCase())||
+    d.t.toLowerCase().split(' ').some(w=>w.length>3&&lm.includes(w))
+  );
+  if(hit) return `${hit.t} (${hit.b}): ${hit.d}`;
+  return 'Maaf, saya tidak mempunyai maklumat tepat tentang itu dalam pangkalan data saya. Cuba tanya tentang topik dalam Bab 1–10 Sejarah Tingkatan 4 seperti: Kesultanan Melaka, nasionalisme, pendudukan Jepun, Malayan Union, darurat, Parti Perikatan, perlembagaan atau kemerdekaan 1957.';
+}
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatPanel').classList.toggle('open',chatOpen);
+  document.getElementById('chatFab').style.display=chatOpen?'none':'flex';
+  if(chatOpen&&!document.getElementById('chatMsgs').children.length){
+    addMsg('ai','Salam! 👋 Saya AI Pembantu Sejarah Tingkatan 4.\n\nTanya saya apa-apa tentang Bab 1–10 — nota, tokoh, tarikh penting atau soalan KBAT. Saya sedia membantu anda belajar!');
+  }
+}
+
+function addMsg(who,text){
+  const msgs=document.getElementById('chatMsgs');
+  const d=document.createElement('div');
+  d.className='msg '+who;
+  const aiSvg=`<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="5" stroke="#00f5d4" stroke-width="1.5"/><circle cx="15" cy="15" r="5" stroke="#f72585" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="#ffd60a"/></svg>`;
+  const usrSvg=`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#f72585" stroke-width="1.5"/><path d="M4 20 C4 16 8 13 12 13 C16 13 20 16 20 20" stroke="#f72585" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+  d.innerHTML=`<div class="msg-ico ${who}">${who==='ai'?aiSvg:usrSvg}</div><div class="msg-bbl ${who}">${text.replace(/\n/g,'<br>')}</div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function sendChat(){
+  const inp=document.getElementById('chatInp');
+  const v=inp.value.trim();
+  if(!v) return;
+  inp.value='';
+  addMsg('usr',v);
+  document.getElementById('chatSuggest').style.display='none';
+  const typing=document.getElementById('chatTyping');
+  typing.style.display='block';
+  setTimeout(()=>{
+    typing.style.display='none';
+    addMsg('ai',getAIReply(v));
+  },600+Math.random()*600);
+}
+
+function askAI(q){
+  document.getElementById('chatInp').value=q;
+  sendChat();
+}
+
+// ══════════════════════════════════════════
+// XP SYSTEM
+// ══════════════════════════════════════════
+function addXP(n){
+  xp+=n;
+  const el=document.getElementById('xpVal');
+  const pct=document.getElementById('xpPct');
+  const fill=document.getElementById('xpFill');
+  if(el) el.textContent=xp+' XP';
+  if(pct) pct.textContent=Math.min(Math.round((xp%1000)/10),100)+'%';
+  if(fill) fill.style.width=Math.min(((xp%1000)/1000*100),100)+'%';
+  const pop=document.createElement('div');
+  pop.className='xp-popup';
+  pop.textContent='+'+n+' XP';
+  document.body.appendChild(pop);
+  setTimeout(()=>pop.remove(),2800);
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+initHome();
+go('home');
+</script>
+</body>
+</html>
